@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bộ công cụ chẩn đoán mức độ trưởng thành trong quản trị và vận hành doanh nghiệp: 30 câu hỏi, 3 nhóm chỉ số cốt lõi, có kết quả ngay.">
+<meta name="theme-color" content="#1D3A2B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Business Renewal Index (BRI)">
+<meta property="og:description" content="Doanh nghiệp của Anh/Chị đang ở cấp độ trưởng thành nào trong vận hành? 30 câu hỏi, khoảng 8 phút, có kết quả ngay.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D3A2B'/%3E%3Cpath d='M12 50h8v-8h8v-8h8v-8h8v-8h8v32H12z' fill='%23C9A465'/%3E%3C/svg%3E">
+<title>Business Renewal Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one calm reading column (max 880px) like a consulting report; a deep-forest band opens each screen; results read as a report, label column left, text right. */
+:root {
+  --paper: #F3F5F1; --surface: #FFFFFF; --sunk: #E8ECE6;
+  --ink: #14231B; --ink-2: #4B5B52; --ink-3: #6E7C74;
+  --line: #D9E0D8; --line-strong: #B7C2B9;
+  --band: #1D3A2B; --band-ink: #EEF3EE; --band-ink-2: #B5C9BB;
+  --accent: #1D3A2B; --on-accent: #F3F5F1; --accent-soft: #E1EAE2;
+  --gold: #94723A; --gold-soft: #F3EBDB;
+  --danger: #B0412D; --danger-soft: #F6E1DB;
+  /* Thang 5 mức, từ tốt (s1) đến đáng lo (s5) */
+  --s1: #1E7A4C; --s2: #5C9E6B; --s3: #C0901A; --s4: #CF6B2C; --s5: #B53D2B;
+  --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-display: clamp(28px, 5vw, 42px);
+  --fs-h2: clamp(21px, 3vw, 26px);
+  --fs-h3: 18px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-label: 12px;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0D1611; --surface: #142019; --sunk: #1A2820;
+    --ink: #E6ECE7; --ink-2: #A6B4AB; --ink-3: #85948B;
+    --line: #25352B; --line-strong: #3B4D42;
+    --band: #12271C; --band-ink: #EEF3EE; --band-ink-2: #A3BDAB;
+    --accent: #A9D3B8; --on-accent: #0D1611; --accent-soft: #1D3226;
+    --gold: #D4B072; --gold-soft: #332A1C;
+    --danger: #E8816B; --danger-soft: #3B2420;
+    --s1: #4FBF83; --s2: #8CC98F; --s3: #E3B54A; --s4: #EB8F55; --s5: #EC7A66;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0D1611; --surface: #142019; --sunk: #1A2820;
+  --ink: #E6ECE7; --ink-2: #A6B4AB; --ink-3: #85948B;
+  --line: #25352B; --line-strong: #3B4D42;
+  --band: #12271C; --band-ink: #EEF3EE; --band-ink-2: #A3BDAB;
+  --accent: #A9D3B8; --on-accent: #0D1611; --accent-soft: #1D3226;
+  --gold: #D4B072; --gold-soft: #332A1C;
+  --danger: #E8816B; --danger-soft: #3B2420;
+  --s1: #4FBF83; --s2: #8CC98F; --s3: #E3B54A; --s4: #EB8F55; --s5: #EC7A66;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font); font-size: var(--fs-body); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+h1, h2, h3, h4 { margin: 0; line-height: 1.3; text-wrap: balance; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; }
+strong { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  width: 100%; max-width: 880px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 640px) { .wrap { padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); } }
+
+.label { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Top bar */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; min-width: 0; }
+.brand-name { font-weight: 700; font-size: 15px; letter-spacing: 0.01em; white-space: nowrap; }
+.brand-sub { font-size: 12px; color: var(--ink-3); font-weight: 500; white-space: nowrap; }
+.progress { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.progress-text { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.progress-track { width: clamp(64px, 18vw, 160px); height: 4px; border-radius: 4px; background: var(--sunk); overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+@media (max-width: 420px) { .brand-sub { display: none; } }
+
+.preview-note { background: var(--gold-soft); color: var(--ink); font-size: 13px; }
+.preview-note .wrap { padding-block: 8px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.preview-note button { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-weight: 600; }
+
+/* Band */
+.band { background: var(--band); color: var(--band-ink); }
+.band .wrap { padding-block: 56px 48px; display: grid; gap: 18px; }
+.band .label { color: var(--band-ink-2); }
+.band h1 { font-size: var(--fs-display); max-width: 20ch; }
+.band .lead { color: var(--band-ink-2); font-size: 18px; max-width: 60ch; }
+.hero-list { list-style: none; display: grid; gap: 8px; }
+.hero-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: baseline; font-size: 17px; font-weight: 500; color: var(--band-ink); }
+.hero-list b { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--gold); }
+.band-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--band-ink-2); font-size: var(--fs-small); }
+.band-meta span { display: inline-flex; align-items: center; gap: 8px; }
+.band-meta span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.band-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 6px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 12px 22px; border-radius: 8px; border: 1px solid transparent;
+  font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none; transition: background .15s ease, border-color .15s ease, color .15s ease, filter .15s ease;
+}
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { filter: brightness(1.12); }
+.btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--ink-2); }
+.band .btn-primary, .cta .btn-primary { background: var(--band-ink); color: var(--band); }
+.btn[disabled] { opacity: .55; cursor: progress; }
+
+/* Generic sections */
+.section { padding-block: 48px; border-bottom: 1px solid var(--line); }
+.section:last-child { border-bottom: 0; }
+.section-head { display: grid; gap: 8px; margin-bottom: 24px; }
+.section-head h2 { font-size: var(--fs-h2); }
+.section-head p { color: var(--ink-2); max-width: 64ch; }
+
+/* Staircase */
+.stairs-wrap { display: grid; grid-template-rows: auto auto; }
+.stairs-bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; height: 132px; align-items: end; border-bottom: 1px solid var(--line-strong); }
+.stairs-names { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.stair-bar { border-radius: 6px 6px 0 0; background: var(--sunk); border-top: 2px solid var(--line-strong); display: flex; align-items: flex-start; padding: 8px 10px; font-weight: 700; font-size: 18px; color: var(--ink-2); }
+.stair-name { font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.3; padding-top: 8px; overflow-wrap: anywhere; }
+
+.levels { list-style: none; margin-top: 28px; display: grid; }
+.levels li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.levels .lv-n { font-size: 22px; font-weight: 700; color: var(--gold); line-height: 1.2; }
+.levels .lv-title { font-weight: 600; }
+.levels .lv-title small { font-weight: 500; color: var(--ink-3); font-size: var(--fs-small); margin-left: 6px; }
+.levels .lv-desc { color: var(--ink-2); font-size: 15px; margin-top: 2px; }
+.callout { margin-top: 24px; padding: 18px 20px; border-left: 3px solid var(--gold); background: var(--surface); color: var(--ink-2); font-size: 15px; border-radius: 0 8px 8px 0; }
+
+/* Indices list (intro) */
+.indices { display: grid; }
+.index-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.index-row:last-child { border-bottom: 1px solid var(--line); }
+.index-code { font-weight: 700; font-size: 18px; color: var(--accent); }
+.index-row p { color: var(--ink-2); font-size: 15px; }
+.index-row .en { font-size: 13px; color: var(--ink-3); }
+.tool-start { display: grid; gap: 16px; justify-items: start; margin-top: 24px; }
+.tool-start p { color: var(--ink-2); max-width: 64ch; }
+
+/* Forms */
+.screen-head { padding-block: 40px 8px; display: grid; gap: 10px; }
+.screen-head h1 { font-size: var(--fs-h2); }
+.screen-head p { color: var(--ink-2); max-width: 64ch; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+@media (max-width: 520px) { .card { padding: 18px; } }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+.field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.field label { font-size: 14px; font-weight: 600; }
+.field input, .field select {
+  width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--line-strong); background: var(--paper); font-size: 16px;
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field .err { font-size: 13px; color: var(--danger); }
+.field.invalid input, .field.invalid select { border-color: var(--danger); }
+.field.full { grid-column: 1 / -1; }
+.consent { grid-column: 1 / -1; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14px; color: var(--ink-2); padding-top: 4px; }
+.consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+.consent.invalid { color: var(--danger); }
+.form-note { grid-column: 1 / -1; font-size: 13px; color: var(--ink-3); }
+
+.nav-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-block: 24px 56px; }
+.nav-row .hint { font-size: 14px; color: var(--ink-2); }
+.nav-row .hint.warn { color: var(--danger); font-weight: 500; }
+@media (max-width: 560px) { .nav-row .hint { order: -1; flex-basis: 100%; text-align: center; } }
+
+/* Thang chấm điểm */
+.scale-legend { list-style: none; display: grid; margin-top: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 6px 18px; }
+.scale-legend li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 9px 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+.scale-legend li + li { border-top: 1px solid var(--line); }
+.scale-legend b { font-size: 16px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+.scale-legend strong { color: var(--ink); }
+
+/* Questions */
+.q-list { display: grid; gap: 12px; margin-top: 24px; }
+.q { margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 20px; display: grid; gap: 16px; transition: border-color .2s ease; min-width: 0; }
+.q legend { float: left; width: 100%; padding: 0; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; font-weight: 500; font-size: 16.5px; line-height: 1.55; }
+.q legend + * { clear: both; }
+.q .qn { font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+.q.is-answered { border-color: var(--line-strong); }
+.q.is-missing { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-soft); }
+.scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.opt span {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 8px;
+  border: 1px solid var(--line-strong); background: var(--paper); font-weight: 600; font-size: 17px;
+  font-variant-numeric: tabular-nums; transition: background .12s ease, border-color .12s ease, color .12s ease; pointer-events: none;
+}
+.opt input:hover + span { border-color: var(--ink-2); }
+.opt input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.q-foot { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--ink-3); }
+.q-foot .chosen { color: var(--ink); font-weight: 600; text-align: center; flex: 1; }
+.q-foot .end { white-space: nowrap; }
+@media (max-width: 460px) { .q-foot .end { display: none; } .q-foot .chosen { text-align: left; } .q { padding: 16px; } }
+
+/* ---------- Kết quả ---------- */
+.result-band .wrap { padding-block: 44px 56px; }
+.result-band h1 { font-size: clamp(26px, 4.4vw, 36px); max-width: 26ch; }
+.badge { display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--ink); justify-self: start; }
+
+.pill { --c: var(--ink-2); display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; padding: 4px 11px; border-radius: 999px; color: var(--c); background: var(--sunk); background: color-mix(in srgb, var(--c) 14%, transparent); white-space: nowrap; }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+
+.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: -32px; position: relative; }
+@media (max-width: 720px) { .overview { grid-template-columns: 1fr; } }
+.ov { display: grid; gap: 6px; align-content: start; justify-items: start; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; cursor: pointer; transition: border-color .15s ease; }
+.ov:hover { border-color: var(--line-strong); }
+.ov .ov-name { font-size: 14px; color: var(--ink-2); font-weight: 500; }
+.ov .ov-score { font-size: 32px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ov .ov-score small { font-size: 15px; color: var(--ink-3); font-weight: 500; }
+@media (max-width: 720px) {
+  .ov { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 14px 16px; }
+  .ov .label, .ov .ov-name { grid-column: 1; }
+  .ov .ov-score { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 26px; }
+  .ov .pill { grid-column: 1 / -1; }
+}
+
+.idx-list { display: grid; gap: 16px; }
+.idx { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: grid; gap: 22px; scroll-margin-top: 72px; }
+@media (max-width: 520px) { .idx { padding: 20px 18px; } }
+.idx-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 20px; }
+.idx-head h2 { font-size: var(--fs-h2); margin-top: 4px; }
+.idx-score { text-align: right; display: grid; gap: 2px; }
+.idx-score b { font-size: 34px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.idx-score b span { font-size: 16px; font-weight: 500; color: var(--ink-3); }
+.idx-score small { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .idx-score { text-align: left; } }
+
+.gauge { display: grid; gap: 8px; }
+.g-track { position: relative; height: 12px; }
+.g-seg { position: absolute; top: 0; bottom: 0; border-radius: 4px; opacity: .28; }
+.g-seg.on { opacity: 1; }
+.g-marker { position: absolute; top: -7px; width: 4px; height: 26px; margin-left: -2px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 2px var(--surface); }
+.g-ends { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+.rank { display: grid; gap: 10px; justify-items: start; }
+.rank h3 { font-size: 19px; font-weight: 600; line-height: 1.4; max-width: 46ch; }
+
+.groups { display: grid; gap: 4px; }
+.groups-title { margin-bottom: 6px; }
+.grp { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 8px 20px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.grp-text { display: grid; gap: 1px; min-width: 0; }
+.grp-text strong { font-size: 15px; }
+.grp-text span { font-size: 13.5px; color: var(--ink-2); }
+.grp-text small { font-size: 12px; color: var(--ink-3); }
+.grp-score { display: grid; grid-template-columns: minmax(0, 1fr) 34px; gap: 10px; align-items: center; }
+.grp-bar { height: 8px; border-radius: 4px; background: var(--sunk); overflow: hidden; }
+.grp-bar i { display: block; height: 100%; border-radius: 4px; }
+.grp-score b { font-size: 15px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .grp { grid-template-columns: 1fr; } }
+
+.analysis { display: grid; }
+.an-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 24px; padding-block: 16px; border-top: 1px solid var(--line); }
+.an-row h4 { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); line-height: 1.5; padding-top: 3px; }
+.an-row .txt { display: grid; gap: 10px; font-size: 15.5px; line-height: 1.65; max-width: 62ch; }
+.an-row.msg { background: var(--gold-soft); border: 0; border-radius: 10px; padding: 18px 20px; margin-top: 8px; }
+.an-row.msg h4 { color: var(--gold); }
+.an-row.msg .txt { font-weight: 500; color: var(--ink); }
+@media (max-width: 640px) { .an-row { grid-template-columns: 1fr; } }
+.idx-note { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+
+.hot { list-style: none; display: grid; gap: 10px; }
+.hot li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--s5); border-radius: 0 10px 10px 0; }
+.hot .ref { font-weight: 700; font-size: 14px; color: var(--s5); font-variant-numeric: tabular-nums; }
+.hot .txt { font-size: 15.5px; }
+.hot .ans { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+
+.acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .acts { grid-template-columns: 1fr; } }
+.act { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 10px; align-content: start; justify-items: start; }
+.act h3 { font-size: 17px; line-height: 1.4; }
+.act p { font-size: 15px; color: var(--ink-2); line-height: 1.6; }
+.act .label { color: var(--ink-2); }
+
+.rhythm { margin-top: 32px; display: grid; gap: 14px; }
+.rhythm h3 { font-size: var(--fs-h3); }
+.r-bar { display: flex; gap: 3px; }
+.r-bar span { min-width: 0; padding: 7px 0; text-align: center; font-size: 12px; font-weight: 600; border-radius: 6px; background: var(--accent-soft); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.r-bar span:nth-child(3) { background: var(--accent); color: var(--on-accent); }
+.r-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-3); margin-top: -6px; }
+.r-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.r-steps li { display: grid; gap: 4px; align-content: start; padding-top: 10px; border-top: 2px solid var(--line-strong); }
+.r-steps .d { font-size: 12px; font-weight: 600; color: var(--gold); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.r-steps strong { font-size: 15px; }
+.r-steps p { font-size: 14px; color: var(--ink-2); }
+@media (max-width: 760px) { .r-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .r-steps { grid-template-columns: 1fr; } }
+
+.cta { background: var(--band); color: var(--band-ink); border-radius: 14px; padding: 32px 28px; display: grid; gap: 14px; justify-items: start; }
+@media (max-width: 520px) { .cta { padding: 24px 20px; } }
+.cta h2 { font-size: var(--fs-h2); }
+.cta p { color: var(--band-ink-2); max-width: 62ch; }
+.cta .label { color: var(--band-ink-2); }
+.cta .first { color: var(--band-ink); font-weight: 500; }
+.cta-done { background: rgba(255,255,255,.08); border: 1px solid var(--band-ink-2); border-radius: 10px; padding: 14px 16px; color: var(--band-ink) !important; }
+.contact-lines { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--band-ink-2); }
+.contact-lines strong { color: var(--band-ink); user-select: all; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-block: 8px 56px; }
+
+.site-foot { border-top: 1px solid var(--line); }
+.site-foot .wrap { padding-block: 20px 28px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; font-size: 13px; color: var(--ink-3); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+
+@media print {
+  body { background: #fff; color: #111; }
+  body::before, .topbar, .preview-note, .result-actions, .site-foot, #btn-book { display: none !important; }
+  .band, .cta { background: #fff !important; color: #111 !important; border: 1px solid #ccc; }
+  .band .label, .cta p, .cta .label { color: #444 !important; }
+  .overview { margin-top: 12px; }
+  .ov, .grp, .an-row, .act, .hot li, .r-steps li { break-inside: avoid; }
+  .idx { break-before: page; }
+  .section { padding-block: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#" id="brand-home" aria-label="Về trang đầu">
+      <span class="brand-name" id="brand-name">Business Renew</span>
+      <span class="brand-sub">Business Renewal Index</span>
+    </a>
+    <div class="progress" id="progress" hidden>
+      <span class="progress-text num" id="progress-text">0/30</span>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+</div>
+<div class="preview-note" id="preview-note" hidden>
+  <div class="wrap"><strong>Bản xem thử.</strong> <span>Chưa kết nối Google Sheet nên dữ liệu không được gửi đi.</span> <button type="button" id="btn-demo">Xem kết quả mẫu</button></div>
+</div>
+
+<main id="app">
+  <!-- 1. Giới thiệu -->
+  <section id="screen-intro" data-screen="intro">
+    <div class="band">
+      <div class="wrap">
+        <span class="label">BRI · Business Renewal Index</span>
+        <h1 id="intro-title">Doanh nghiệp của Anh/Chị đang ở cấp độ trưởng thành nào trong vận hành?</h1>
+        <p class="lead">Bộ công cụ chẩn đoán mức độ trưởng thành trong quản trị và vận hành doanh nghiệp gồm 30 câu hỏi, đánh giá trên 3 nhóm chỉ số cốt lõi:</p>
+        <ul class="hero-list">
+          <li><b>FDI</b><span>Mức độ phụ thuộc vào Founder/CEO</span></li>
+          <li><b>OCI</b><span>Độ ổn định của hệ thống vận hành</span></li>
+          <li><b>TCI</b><span>Năng lực đội ngũ</span></li>
+        </ul>
+        <div class="band-meta"><span>30 câu hỏi</span><span>3 nhóm chỉ số</span><span>Khoảng 8 phút</span><span>Có kết quả ngay</span></div>
+        <div class="band-actions">
+          <button class="btn btn-primary" type="button" id="btn-start">Bắt đầu chẩn đoán</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="section">
+        <div class="section-head">
+          <span class="label">Khung tham chiếu</span>
+          <h2>5 cấp độ trưởng thành của doanh nghiệp</h2>
+          <p>Mức độ trưởng thành không nằm ở số năm thành lập hay quy mô. Nó thể hiện qua năng lực tạo giá trị của doanh nghiệp, đi từ phụ thuộc vào một người đến một tài sản vận hành độc lập.</p>
+        </div>
+        <div id="intro-stairs"></div>
+        <ol class="levels" id="intro-levels"></ol>
+        <p class="callout">Ở cấp độ 5, Founder thực sự sở hữu một tài sản, thay vì sở hữu một công việc phụ thuộc vào chính mình. Founder tham gia vào doanh nghiệp vì lựa chọn chiến lược, không phải vì doanh nghiệp không thể vận hành nếu thiếu mình.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <span class="label">Công cụ chẩn đoán BRI</span>
+          <h2>Ba nhóm chỉ số cốt lõi, mỗi chỉ số 10 câu hỏi</h2>
+        </div>
+        <div class="indices" id="intro-indices"></div>
+        <div class="tool-start">
+          <p>Anh/Chị chấm mức độ đúng của từng câu hỏi với doanh nghiệp, từ 1 đến 5. Kết quả sẽ được hiển thị ngay sau câu cuối.</p>
+          <button class="btn btn-primary" type="button" id="btn-start-2">Bắt đầu chẩn đoán</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Thông tin -->
+  <section id="screen-profile" data-screen="profile" hidden>
+    <div class="wrap">
+      <div class="screen-head">
+        <span class="label">Bước 1 · Thông tin doanh nghiệp</span>
+        <h1 tabindex="-1" id="profile-title">Anh/Chị cho Business Renew biết đôi nét về doanh nghiệp</h1>
+        <p>Thông tin giúp chuyên gia đọc kết quả đúng bối cảnh. Anh/Chị vui lòng điền đầy đủ các ô.</p>
+      </div>
+      <form id="profile-form" class="card" novalidate>
+        <div class="form-grid">
+          <div class="field" data-field="name"><label for="f-name">Họ và tên</label><input id="f-name" name="name" autocomplete="name" required><span class="err"></span></div>
+          <div class="field" data-field="title"><label for="f-title">Chức danh</label><input id="f-title" name="title" autocomplete="organization-title" placeholder="VD: CEO, Founder, COO" required><span class="err"></span></div>
+          <div class="field" data-field="company"><label for="f-company">Công ty</label><input id="f-company" name="company" autocomplete="organization" required><span class="err"></span></div>
+          <div class="field" data-field="industry"><label for="f-industry">Ngành nghề</label><input id="f-industry" name="industry" placeholder="VD: Sản xuất, Bán lẻ, Giáo dục" required><span class="err"></span></div>
+          <div class="field" data-field="phone"><label for="f-phone">Điện thoại</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="VD: 0903 123 456" required><span class="err"></span></div>
+          <div class="field" data-field="email"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required><span class="err"></span></div>
+          <div class="field" data-field="size"><label for="f-size">Số nhân sự</label>
+            <select id="f-size" name="size" required><option value="">Chọn quy mô</option><option>Dưới 10</option><option>10–49</option><option>50–199</option><option>200–499</option><option>500 trở lên</option></select><span class="err"></span></div>
+          <div class="field" data-field="years"><label for="f-years">Số năm hoạt động</label>
+            <select id="f-years" name="years" required><option value="">Chọn số năm</option><option>Dưới 3 năm</option><option>3–5 năm</option><option>6–10 năm</option><option>11–20 năm</option><option>Trên 20 năm</option></select><span class="err"></span></div>
+          <div class="field full" data-field="website"><label for="f-website">Website công ty</label><input id="f-website" name="website" inputmode="url" placeholder="VD: congty.vn (chưa có thì ghi “Chưa có”)" required><span class="err"></span></div>
+          <label class="consent" id="consent-row"><input type="checkbox" id="f-consent" name="consent"><span>Tôi đồng ý để Business Renew lưu thông tin và kết quả chẩn đoán, và liên hệ với tôi để trao đổi về kết quả.</span></label>
+          <p class="form-note">Thông tin chỉ dùng để Business Renew đọc kết quả và liên hệ với Anh/Chị.</p>
+        </div>
+      </form>
+      <div class="nav-row">
+        <button class="btn btn-ghost" type="button" id="btn-profile-back">Quay lại</button>
+        <button class="btn btn-primary" type="button" id="btn-profile-next">Bắt đầu 30 câu hỏi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3–5. Câu hỏi -->
+  <section id="screen-q" data-screen="q" hidden>
+    <div class="wrap">
+      <div class="screen-head">
+        <span class="label" id="q-eyebrow"></span>
+        <h1 tabindex="-1" id="q-title"></h1>
+        <p>Chấm mức độ đúng của mỗi câu hỏi với doanh nghiệp của Anh/Chị ở thời điểm hiện tại. Không có đáp án đúng hay sai; trả lời đúng thực tế thì kết quả mới có giá trị.</p>
+        <ul class="scale-legend" id="legend" aria-label="Thang chấm điểm"></ul>
+      </div>
+      <div class="q-list" id="q-list"></div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" type="button" id="btn-q-back">Quay lại</button>
+        <span class="hint num" id="q-hint" aria-live="polite"></span>
+        <button class="btn btn-primary" type="button" id="btn-q-next">Tiếp tục</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Kết quả -->
+  <section id="screen-result" data-screen="result" hidden>
+    <div class="band result-band">
+      <div class="wrap">
+        <span class="label">Kết quả chẩn đoán BRI</span>
+        <span class="badge" id="r-demo" hidden>Kết quả mẫu</span>
+        <h1 tabindex="-1" id="r-company"></h1>
+        <div class="band-meta" id="r-meta"></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="overview" id="r-overview"></div>
+
+      <div class="section">
+        <div class="section-head">
+          <span class="label">Kết quả theo từng chỉ số</span>
+          <h2>Ba nhóm chỉ số cốt lõi</h2>
+          <p>Mỗi chỉ số từ 10 đến 50 điểm, chia thành 5 mức. Điểm trung bình theo nhóm câu hỏi cho thấy phần nào đang kéo điểm lên hoặc xuống.</p>
+        </div>
+        <div class="idx-list" id="r-indices"></div>
+      </div>
+
+      <div class="section" id="r-hot-section">
+        <div class="section-head">
+          <span class="label">Điểm nóng</span>
+          <h2>Những câu hỏi cần bàn trước</h2>
+          <p>Các câu hỏi Anh/Chị chấm ở mức đáng lưu ý nhất. Đây là điểm khởi đầu tốt cho buổi chẩn đoán chuyên sâu.</p>
+        </div>
+        <ul class="hot" id="r-hot"></ul>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <span class="label">Hành động gợi ý trong 90 ngày</span>
+          <h2 id="r-acts-title"></h2>
+          <p id="r-acts-lead"></p>
+        </div>
+        <div class="acts" id="r-acts"></div>
+        <div class="rhythm" id="r-rhythm"></div>
+      </div>
+
+      <div class="section">
+        <div class="cta" id="r-cta"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-ghost" type="button" id="btn-print" hidden>Lưu kết quả (PDF)</button>
+        <button class="btn btn-ghost" type="button" id="btn-restart">Làm lại bài chẩn đoán</button>
+        <button class="btn btn-ghost" type="button" id="btn-demo-exit" hidden>Về trang đầu</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap"><span id="foot-brand">Business Renew · BRI</span><span>Kết quả là tự đánh giá sơ bộ, không thay thế chẩn đoán chuyên sâu.</span></div>
+</footer>
+
+<script>
+/* =========================================================
+   CẤU HÌNH — IT chỉ cần sửa trong khối này
+   ========================================================= */
+const CONFIG = {
+  version: "BRI 2.2",
+  brand: "Business Renew",
+  // URL Web App của Google Apps Script. Để trống = chế độ xem thử, không gửi dữ liệu.
+  endpoint: "",
+  // Nút "Đăng ký chẩn đoán chuyên sâu 1:1":
+  //  - Có bookingUrl: mở trang đặt lịch (Google Calendar, Calendly, form...) và ghi nhận vào Sheet.
+  //  - Để trống: ghi nhận đăng ký vào Sheet, chuyên gia gọi lại theo số điện thoại đã khai.
+  bookingUrl: "",
+  // Thông tin liên hệ phụ dưới nút đăng ký. Để trống mục nào thì mục đó không hiện.
+  contact: { hotline: "", email: "" },
+  // Ngưỡng 5 mức theo tổng điểm 10–50: ≤18 mức 1, ≤26 mức 2, ≤34 mức 3, ≤42 mức 4, còn lại mức 5.
+  rankCuts: [18, 26, 34, 42],
+  maxHotspots: 3,
+  storageKey: "bri.v22.state"
+};
+
+/* Nội dung diễn giải 5 mức, nhóm câu hỏi, hành động 90 ngày (từ tài liệu của chị Nga). */
+const CONTENT = {"indices":{"FDI":{"ranks":[{"min":10,"max":18,"label":"Phụ thuộc rất thấp","sub":"Founder/CEO giữ vai trò dẫn dắt, không phải trung tâm xử lý mọi công việc","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp tự đánh giá rằng hoạt động điều hành ít phụ thuộc vào sự tham gia trực tiếp của Founder/CEO. Các ưu tiên kinh doanh đã được chuyển thành định hướng tương đối rõ cho đội ngũ; quyền quyết định được phân bổ và những công việc thường ngày có thể tiến triển mà không cần Founder/CEO liên tục thúc đẩy.","Đội ngũ quản lý có khả năng chủ động xử lý vấn đề trong phạm vi trách nhiệm. Các quan hệ khách hàng quan trọng và kết quả dự án không hoàn toàn phụ thuộc vào sự hiện diện cá nhân của Founder/CEO."]},{"label":"Nhận định quản trị","paras":["Doanh nghiệp có dấu hiệu đã chuyển được một phần quan trọng năng lực điều hành từ cá nhân Founder/CEO sang tổ chức. Founder/CEO có điều kiện tập trung hơn vào chiến lược, phát triển lãnh đạo và những quyết định tạo giá trị dài hạn."]},{"label":"Rủi ro cần lưu ý","paras":["Điểm thấp tuyệt đối có thể phản ánh sự trưởng thành thực chất, nhưng cũng có thể do Founder/CEO đánh giá quá lạc quan hoặc ít tiếp xúc với những điểm nghẽn vận hành. Cần xác minh bằng ý kiến của đội ngũ quản lý và bằng chứng thực tế."]},{"label":"Định hướng","paras":["Duy trì cơ chế phân quyền, kiểm tra khả năng vận hành khi Founder/CEO vắng mặt và tiếp tục nâng cao năng lực quản trị độc lập của tổ chức."]}],"action":{"title":"Thử nghiệm vận hành không có Founder","text":"Chọn một lĩnh vực trọng yếu, giao người quản lý chịu trách nhiệm điều hành trong 30 ngày mà không cần Founder tham gia quyết định thường ngày."}},{"min":19,"max":26,"label":"Phụ thuộc thấp","sub":"Doanh nghiệp đã hình thành năng lực tự vận hành nhưng vẫn còn một số điểm phụ thuộc","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp đã có sự phân chia trách nhiệm tương đối rõ giữa Founder/CEO và đội ngũ quản lý. Phần lớn công việc thường xuyên có thể được triển khai mà không cần Founder trực tiếp can thiệp. Các nhà quản lý bắt đầu chủ động đưa ra quyết định, xử lý vấn đề và chịu trách nhiệm về kết quả.","Tuy nhiên, ở một số lĩnh vực như khách hàng chiến lược, quyết định quan trọng, xử lý ngoại lệ hoặc những dự án phức tạp, sự tham gia của Founder/CEO vẫn có vai trò đáng kể."]},{"label":"Nhận định quản trị","paras":["Doanh nghiệp đang thể hiện sự chuyển dịch tích cực từ mô hình điều hành tập trung sang mô hình quản trị có phân quyền. Năng lực của tổ chức đã bước đầu thay thế được một phần vai trò vận hành trực tiếp của Founder/CEO."]},{"label":"Rủi ro tăng trưởng","paras":["Sự phụ thuộc còn lại có thể chưa tạo áp lực lớn ở quy mô hiện tại, nhưng sẽ trở thành điểm nghẽn nếu doanh nghiệp mở rộng nhanh hoặc đồng thời triển khai nhiều dự án, thị trường, đơn vị kinh doanh."]},{"label":"Định hướng","paras":["Xác định những quyết định và hoạt động vẫn tập trung ở Founder/CEO; tiếp tục chuẩn hóa cơ chế phân quyền, phát triển năng lực quản lý và xây dựng khả năng kế nhiệm ở các vị trí trọng yếu."]}],"action":{"title":"Chuyển giao một quyền quyết định","text":"Chọn một nhóm quyết định Founder vẫn đang nắm giữ và chính thức trao quyền cho một quản lý phù hợp, kèm giới hạn và nguyên tắc báo cáo."}},{"min":27,"max":34,"label":"Phụ thuộc trung bình","sub":"Doanh nghiệp đang ở trạng thái chuyển tiếp giữa quản trị bằng cá nhân và quản trị bằng tổ chức","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp đã có cơ cấu quản lý, phân công trách nhiệm và một số cơ chế vận hành nhất định. Tuy nhiên, hiệu quả thực tế vẫn phụ thuộc đáng kể vào kinh nghiệm, sự hiện diện và khả năng điều phối của Founder/CEO.","Các nhà quản lý có thể xử lý công việc thường ngày nhưng thường phải xin ý kiến khi gặp vấn đề mới, xung đột liên phòng ban hoặc quyết định có mức độ rủi ro cao. Founder/CEO vẫn đóng vai trò kết nối thông tin, tháo gỡ vướng mắc và bảo đảm các công việc quan trọng được hoàn thành."]},{"label":"Nhận định quản trị","paras":["Doanh nghiệp đang tồn tại song song hai cơ chế điều hành: hệ thống quản trị chính thức và sự can thiệp cá nhân của Founder/CEO. Đây là dấu hiệu cho thấy quá trình chuyển giao năng lực quản trị chưa hoàn tất."]},{"label":"Rủi ro tăng trưởng","paras":["Khi quy mô và độ phức tạp tăng, Founder/CEO có nguy cơ trở thành nút thắt quyết định. Việc phân quyền thiếu thực chất có thể làm chậm tốc độ xử lý công việc, hạn chế sự trưởng thành của đội ngũ quản lý và khiến những vấn đề vận hành liên tục quay trở lại cấp lãnh đạo cao nhất."]},{"label":"Định hướng","paras":["Ưu tiên chẩn đoán sâu mối quan hệ giữa năng lực lãnh đạo của Founder/CEO, cơ chế phân quyền, hệ thống vận hành và năng lực quản lý. Không nên mặc định nguyên nhân là do đội ngũ yếu hoặc Founder/CEO chưa sẵn sàng trao quyền."]}],"action":{"title":"Thiết lập danh mục phân quyền","text":"Ghi nhận các quyết định thường xuyên phải trình Founder trong 2 tuần, sau đó chọn 3 loại quyết định để giao cho cấp quản lý phù hợp."}},{"min":35,"max":42,"label":"Phụ thuộc cao","sub":"Founder/CEO đang là một cấu phần thiết yếu của hệ thống điều hành","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Nhiều hoạt động quan trọng của doanh nghiệp vẫn cần Founder/CEO trực tiếp tham gia để duy trì tiến độ và bảo đảm kết quả. Các quyết định thường xuyên được đẩy lên cấp cao nhất; đội ngũ quản lý chưa phát huy đầy đủ vai trò chủ động điều hành và giải quyết vấn đề.","Sự phối hợp giữa các bộ phận, xử lý khách hàng quan trọng và triển khai dự án có thể phụ thuộc vào khả năng điều phối, kinh nghiệm hoặc quan hệ cá nhân của Founder/CEO. Dù doanh nghiệp đã có bộ máy tổ chức, cơ chế vận hành thực tế vẫn mang tính tập trung cao."]},{"label":"Nhận định quản trị","paras":["Founder/CEO đang đóng đồng thời hai vai trò: người kiến tạo doanh nghiệp và người trực tiếp duy trì hoạt động của doanh nghiệp. Điều này cho thấy năng lực điều hành chưa được chuyển giao đầy đủ thành năng lực của hệ thống và đội ngũ."]},{"label":"Rủi ro tăng trưởng","paras":["Doanh nghiệp có nguy cơ gặp trần tăng trưởng do giới hạn về thời gian, khả năng xử lý thông tin và năng lực ra quyết định của Founder/CEO. Khi mở rộng, khối lượng vấn đề cần Founder/CEO can thiệp có thể tăng nhanh hơn năng lực giải quyết, kéo theo chậm trễ, xung đột trách nhiệm và suy giảm chất lượng thực thi."]},{"label":"Định hướng","paras":["Cần ưu tiên đánh giá lại vai trò Founder/CEO, cấu trúc quyền hạn, cơ chế ra quyết định và năng lực của đội ngũ quản lý. Mục tiêu không phải đơn giản là giảm số việc Founder đang làm, mà là xây dựng một cơ chế điều hành có thể tạo ra kết quả ổn định mà không cần sự can thiệp thường xuyên của Founder/CEO."]}],"action":{"title":"Giảm một điểm nghẽn điều hành","text":"Chọn một công việc hoặc quy trình thường xuyên phải chờ Founder và thiết lập người chịu trách nhiệm, quyền quyết định, điều kiện cần báo cáo."}},{"min":43,"max":50,"label":"Phụ thuộc rất cao","sub":"Founder là trung tâm của phần lớn hoạt động tạo ra và duy trì kết quả","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp có dấu hiệu phụ thuộc rất lớn vào Founder/CEO trong việc xác định ưu tiên, ra quyết định, điều phối vận hành, duy trì quan hệ khách hàng và giải quyết những vấn đề quan trọng.","Năng lực của đội ngũ quản lý chưa đủ hoặc chưa được trao điều kiện để phát huy độc lập. Nhiều công việc chỉ thực sự tiến triển khi Founder/CEO trực tiếp chỉ đạo, kiểm tra hoặc can thiệp. Các thành công quan trọng có thể gắn chặt với năng lực và sự hiện diện cá nhân của Founder/CEO hơn là với một cơ chế vận hành có thể lặp lại."]},{"label":"Nhận định quản trị","paras":["Founder/CEO không chỉ đang lãnh đạo doanh nghiệp mà còn đang thực hiện nhiều chức năng cốt lõi của hệ thống quản trị. Điều này cho thấy mức độ thể chế hóa năng lực điều hành còn hạn chế và khả năng vận hành độc lập của tổ chức cần được kiểm chứng nghiêm túc."]},{"label":"Rủi ro tăng trưởng","paras":["Doanh nghiệp có mức độ dễ tổn thương cao trước sự vắng mặt, quá tải hoặc thay đổi vai trò của Founder/CEO. Việc tiếp tục mở rộng khi chưa nâng cấp năng lực quản trị có thể làm gia tăng rủi ro gián đoạn hoạt động, suy giảm chất lượng, chậm quyết định và mất khả năng kiểm soát."]},{"label":"Định hướng","paras":["Cần tiến hành chẩn đoán hệ thống ở mức sâu để xác định những năng lực đang tập trung quá mức vào Founder/CEO và nguyên nhân duy trì sự phụ thuộc đó. Ưu tiên xây dựng lộ trình chuyển giao năng lực điều hành sang hệ thống và đội ngũ, bắt đầu từ những hoạt động có tác động lớn đến tính liên tục của doanh nghiệp."]},{"label":"Thông điệp dành cho Founder/CEO","paras":["Sự thành công của doanh nghiệp đang gắn chặt với năng lực cá nhân của người lãnh đạo. Bước phát triển tiếp theo không chỉ đòi hỏi Founder/CEO làm tốt hơn, mà đòi hỏi doanh nghiệp có thể tạo ra kết quả mà không cần Founder/CEO trực tiếp làm thay."]}],"action":{"title":"Lập bản đồ công việc phụ thuộc Founder","text":"Trong 30 ngày, ghi nhận mọi việc cần Founder trực tiếp xử lý, phân loại và chọn một nhóm việc có rủi ro thấp để chuyển giao có giám sát."}}],"groups":[{"q":[1,2,3],"name":"Phụ thuộc về định hướng và quyết định chiến lược"},{"q":[4,5,10],"name":"Phụ thuộc trong điều hành và phối hợp vận hành"},{"q":[6],"name":"Phụ thuộc về khách hàng, quan hệ và kết quả kinh doanh"},{"q":[7,8,9],"name":"Phụ thuộc trong phân quyền và năng lực quản lý"}],"ends":["Ít phụ thuộc","Phụ thuộc cao"],"note":"FDI đo mức độ phụ thuộc được tự báo cáo, không trực tiếp chứng minh nguyên nhân hay mức độ trưởng thành của toàn doanh nghiệp."},"OCI":{"ranks":[{"min":10,"max":18,"label":"Rối loạn rất thấp","sub":"Hệ thống điều hành có dấu hiệu trưởng thành và vận hành nhất quán","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp tự đánh giá rằng các ưu tiên chiến lược được duy trì tương đối nhất quán, các mục tiêu bộ phận có sự liên kết với kết quả chung và hệ thống thông tin quản trị hỗ trợ lãnh đạo nhận diện vấn đề kịp thời.","Các cuộc họp quản trị tập trung vào quyết định và hành động. Công việc quan trọng được thực hiện theo cách làm thống nhất, vai trò giữa các bộ phận tương đối rõ ràng và kiến thức vận hành không chỉ nằm ở một vài cá nhân giàu kinh nghiệm."]},{"label":"Nhận định quản trị","paras":["Doanh nghiệp có dấu hiệu đã chuyển từ điều hành dựa trên kinh nghiệm cá nhân sang điều hành dựa trên những cơ chế quản trị được thiết lập và thực thi tương đối ổn định.","Hệ thống không chỉ giúp tổ chức hoàn thành công việc mà còn có khả năng phát hiện sai lệch, phối hợp giải quyết vấn đề và duy trì cải tiến."]},{"label":"Rủi ro tăng trưởng","paras":["Rủi ro đáng lưu ý không còn chủ yếu là sự thiếu nhất quán thường ngày mà là khả năng hệ thống hiện tại trở nên cứng nhắc hoặc không theo kịp những thay đổi về quy mô, thị trường và mô hình kinh doanh."]},{"label":"Định hướng","paras":["Xác minh hiệu lực hệ thống bằng dữ liệu thực tế, duy trì cải tiến liên tục và đánh giá khả năng thích nghi khi doanh nghiệp mở rộng hoặc thay đổi mô hình hoạt động."]}],"action":{"title":"Thực hiện một chu kỳ cải tiến dựa trên dữ liệu","text":"Chọn một quy trình trọng yếu đang vận hành ổn định, đo một chỉ số hiệu suất, thử nghiệm một cải tiến và đánh giá kết quả sau 90 ngày."}},{"min":19,"max":26,"label":"Rối loạn thấp","sub":"Hệ thống điều hành đã có nền tảng nhưng còn điểm thiếu đồng bộ và chưa đồng đều giữa các bộ phận","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp đã hình thành những cơ chế quản trị tương đối rõ về mục tiêu, trách nhiệm, quy trình, báo cáo và phối hợp công việc.","Phần lớn hoạt động thường ngày có thể được triển khai theo những nguyên tắc thống nhất. Tuy nhiên, tại một số bộ phận hoặc quy trình liên chức năng, việc thực hiện vẫn còn phụ thuộc vào kinh nghiệm cá nhân, sự phối hợp không chính thức hoặc sự can thiệp của cấp quản lý.","Các chỉ số hiệu suất đã được sử dụng nhưng chưa phải lúc nào cũng phản ánh đầy đủ kết quả đầu-cuối."]},{"label":"Nhận định quản trị","paras":["Doanh nghiệp đang có nền tảng điều hành tương đối ổn định, nhưng năng lực quản trị chưa được triển khai đồng đều trên toàn tổ chức.","Hệ thống đã phát huy tác dụng ở một số lĩnh vực, song chưa tạo ra sự liên kết và nhất quán hoàn toàn giữa chiến lược, vận hành và cải tiến."]},{"label":"Rủi ro tăng trưởng","paras":["Khi doanh nghiệp mở rộng, những điểm thiếu đồng bộ hiện tại có thể trở thành nút thắt tại các giao diện liên phòng ban. Sự gia tăng khối lượng công việc có thể làm lộ rõ những quy trình chưa ổn định hoặc trách nhiệm chưa được xác lập đầy đủ."]},{"label":"Định hướng","paras":["Tập trung hoàn thiện những quy trình xuyên phòng ban, nâng cao chất lượng dữ liệu quản trị và liên kết KPI bộ phận với kết quả chung. Ưu tiên củng cố các điểm yếu của hệ thống thay vì triển khai thêm nhiều công cụ quản trị mới."]}],"action":{"title":"Chuẩn hóa một điểm giao việc liên phòng ban","text":"Chọn một điểm bàn giao thường phát sinh chậm trễ hoặc sai sót; thống nhất đầu vào, đầu ra, người chịu trách nhiệm và tiêu chí hoàn thành."}},{"min":27,"max":34,"label":"Rối loạn trung bình","sub":"Doanh nghiệp đã có hệ thống quản trị nhưng hiệu lực vận hành chưa ổn định","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp có thể đã thiết lập cơ cấu tổ chức, quy trình, KPI, hệ thống báo cáo và các cuộc họp quản trị. Tuy nhiên, những công cụ này chưa tạo ra sự nhất quán cần thiết trong điều hành.","Các ưu tiên chiến lược có thể chưa được chuyển hóa thành những mục tiêu thống nhất. Một số phòng ban hoàn thành KPI nhưng kết quả chung không cải thiện tương ứng.","Hoạt động phối hợp còn phát sinh xung đột trách nhiệm. Việc xử lý vấn đề thường tập trung vào giải quyết sự vụ trước mắt thay vì loại bỏ nguyên nhân khiến vấn đề tái diễn."]},{"label":"Nhận định quản trị","paras":["Doanh nghiệp đang tồn tại khoảng cách đáng kể giữa **hệ thống quản trị được thiết kế** và **hệ thống quản trị đang thực sự vận hành**.","Đây có thể là trạng thái “System on Paper”: doanh nghiệp đã có nhiều thành phần của hệ thống nhưng chúng chưa được kết nối thành một cơ chế điều hành hiệu quả."]},{"label":"Rủi ro tăng trưởng","paras":["Khi quy mô tăng, những điểm thiếu liên kết có nguy cơ dẫn đến chậm trễ, sai lỗi, xung đột liên phòng ban, gia tăng chi phí điều phối và giảm khả năng dự báo kết quả.","Doanh nghiệp có thể tiếp tục tăng doanh thu nhưng hiệu quả quản trị không tăng tương ứng."]},{"label":"Định hướng","paras":["Cần chẩn đoán sâu dòng chảy giá trị, cơ chế triển khai chiến lược, trách nhiệm đầu-cuối, hệ thống KPI và nhịp quản trị. Trọng tâm không phải bổ sung thêm SOP hay báo cáo, mà là xác định vì sao những cơ chế hiện có chưa tạo ra kết quả mong muốn."]}],"action":{"title":"Thiết lập một cuộc họp điều hành hướng tới hành động","text":"Chọn một cuộc họp quản trị định kỳ và áp dụng thống nhất nguyên tắc: vấn đề – nguyên nhân – quyết định – người chịu trách nhiệm – thời hạn – kiểm tra kết quả."}},{"min":35,"max":42,"label":"Rối loạn cao","sub":"Hoạt động điều hành mang tính phản ứng, phụ thuộc nhiều vào xử lý sự vụ và năng lực điều phối cá nhân","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Nhiều hoạt động quản trị có dấu hiệu thiếu tính hệ thống và nhất quán. Các ưu tiên chiến lược chưa tạo được sự tập trung xuyên suốt; mục tiêu bộ phận có thể thiếu liên kết với mục tiêu chung.","Họp hành và báo cáo tiêu tốn đáng kể thời gian nhưng chưa giúp giải quyết triệt để những vấn đề quan trọng. Công việc thường dựa vào kinh nghiệm của nhân sự lâu năm; các quy trình đã ban hành chưa được thực hiện nhất quán.","Sự chồng chéo trách nhiệm và thiếu cơ chế phối hợp hiệu quả có thể khiến các vấn đề liên phòng ban liên tục được đẩy lên cấp quản lý cao hơn."]},{"label":"Nhận định quản trị","paras":["Hệ thống điều hành chưa thực hiện đầy đủ vai trò kết nối chiến lược, nguồn lực, con người và hoạt động thành một cơ chế tạo kết quả thống nhất.","Doanh nghiệp có dấu hiệu vận hành dựa nhiều vào nỗ lực của các cá nhân và khả năng xử lý tình huống của cấp quản lý, thay vì dựa trên một hệ thống có thể dự báo, kiểm soát và cải tiến."]},{"label":"Rủi ro tăng trưởng","paras":["Việc mở rộng trong trạng thái này có thể khuếch đại những bất cập hiện hữu: sai lỗi tăng, chi phí quản lý cao hơn, hiệu suất không đồng đều, chậm ra quyết định và gia tăng phụ thuộc vào những nhân sự chủ chốt.","Doanh nghiệp có nguy cơ rơi vào tình trạng **tăng trưởng về quy mô nhưng suy giảm hiệu quả vận hành**."]},{"label":"Định hướng","paras":["Ưu tiên đánh giá lại kiến trúc hệ thống điều hành, đặc biệt là sự liên kết giữa chiến lược, quy trình đầu-cuối, trách nhiệm, thông tin và cơ chế ra quyết định.","Cần lựa chọn một số dòng công việc trọng yếu để tái thiết kế và kiểm chứng hiệu quả, thay vì cố chuẩn hóa đồng loạt toàn bộ doanh nghiệp."]}],"action":{"title":"Chuẩn hóa một quy trình xuyên phòng ban trọng yếu","text":"Chọn một dòng công việc thường xuyên xảy ra lỗi hoặc chậm trễ, xác định các bước chính, trách nhiệm và điểm kiểm soát; thử nghiệm cách vận hành thống nhất."}},{"min":43,"max":50,"label":"Rối loạn rất cao","sub":"Hệ thống điều hành có dấu hiệu mất khả năng tạo ra sự nhất quán và kiểm soát cần thiết","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp tự đánh giá rằng phần lớn những bất cập được đề cập trong bộ câu hỏi xuất hiện thường xuyên.","Định hướng chiến lược thiếu ổn định, các mục tiêu bộ phận chưa kết nối hiệu quả với kết quả chung, thông tin quản trị chưa hỗ trợ kịp thời việc ra quyết định.","Hoạt động vận hành phụ thuộc nhiều vào kinh nghiệm cá nhân. Quy trình chưa được thực hiện nhất quán, trách nhiệm giữa các bộ phận có thể chồng chéo và những vấn đề phát sinh thường được xử lý theo tình huống.","Cấp quản lý dành nhiều thời gian giải quyết công việc trước mắt, trong khi hoạt động quản trị hiệu suất, phòng ngừa sai lỗi và cải tiến hệ thống chưa được chú trọng đúng mức."]},{"label":"Nhận định quản trị","paras":["Doanh nghiệp có dấu hiệu thiếu một cơ chế điều hành đủ hiệu lực để kết nối các hoạt động thành một hệ thống thống nhất.","Kết quả kinh doanh có thể vẫn được duy trì nhờ năng lực, kinh nghiệm và nỗ lực của những cá nhân chủ chốt, nhưng khả năng lặp lại kết quả một cách ổn định cần được kiểm chứng."]},{"label":"Rủi ro tăng trưởng","paras":["Doanh nghiệp có nguy cơ cao gặp khó khăn khi tiếp tục mở rộng quy mô. Những bất cập trong hệ thống có thể làm gia tăng sai lỗi, lãng phí nguồn lực, mất kiểm soát tiến độ, suy giảm chất lượng và giảm khả năng đáp ứng khách hàng.","Đặc biệt, nếu tốc độ tăng trưởng tiếp tục vượt quá năng lực điều hành, tổ chức có thể phải dành ngày càng nhiều nguồn lực để xử lý những vấn đề do chính cách vận hành hiện tại tạo ra."]},{"label":"Định hướng","paras":["Cần ưu tiên chẩn đoán hệ thống ở mức sâu để xác định những điểm đứt gãy trong dòng chảy giá trị và cơ chế quản trị.","Trọng tâm trước mắt là khôi phục khả năng điều hành nhất quán đối với các hoạt động trọng yếu, làm rõ trách nhiệm, thiết lập thông tin phục vụ quyết định và hình thành cơ chế giải quyết vấn đề dựa trên nguyên nhân gốc."]},{"label":"Thông điệp dành cho CEO","paras":["Doanh nghiệp không thể tiếp tục dựa chủ yếu vào nỗ lực của những con người giỏi để bù đắp cho một hệ thống điều hành thiếu hiệu lực. Muốn tăng trưởng bền vững, năng lực tạo ra kết quả phải được chuyển thành năng lực của chính hệ thống."]}],"action":{"title":"Thiết lập cơ chế kiểm soát một hoạt động trọng yếu","text":"Chọn một hoạt động có tác động trực tiếp đến khách hàng hoặc kết quả kinh doanh; quy định người chịu trách nhiệm, ba chỉ số theo dõi thiết yếu và nhịp rà soát hằng tuần."}}],"groups":[{"q":[1,2],"name":"Thiếu liên kết chiến lược với hiệu suất","desc":"Ưu tiên chiến lược thay đổi nhưng KPI bộ phận không dẫn tới kết quả chung."},{"q":[3,4,10],"name":"Hệ thống thông tin và nhịp điều hành kém hiệu lực","desc":"Họp và báo cáo chưa hỗ trợ ra quyết định, quản lý thiên về xử lý sự vụ."},{"q":[5,6,8],"name":"Quy trình và tri thức chưa được hệ thống hóa","desc":"Công việc phụ thuộc kinh nghiệm cá nhân, SOP chưa được thực thi nhất quán."},{"q":[7,9],"name":"Trách nhiệm và phối hợp liên phòng ban chưa rõ","desc":"Chồng chéo chức năng, đổ lỗi thay vì giải quyết vấn đề đầu-cuối."}],"ends":["Rối loạn thấp","Rối loạn cao"]},"TCI":{"ranks":[{"min":10,"max":18,"label":"Năng lực rất thấp","sub":"Đội ngũ chưa hình thành được nền tảng năng lực tổ chức đủ vững chắc","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp tự đánh giá rằng phần lớn những cơ chế cần thiết để hình thành và phát triển năng lực đội ngũ chưa được thiết lập hoặc chưa phát huy hiệu quả.","Trách nhiệm và quyền hạn ở các vị trí quan trọng có thể chưa rõ ràng. Hoạt động tuyển dụng, bổ nhiệm và phát triển nhân sự chưa gắn chặt với năng lực thực sự cần thiết của từng vai trò. Nguồn nhân sự kế cận còn hạn chế.","Đội ngũ quản lý có thể chưa thực hiện tốt vai trò lập kế hoạch, hướng dẫn, phát triển nhân viên và điều hành dựa trên dữ liệu. Việc chuyển giao kiến thức, rút kinh nghiệm và chủ động thích nghi với thay đổi chưa trở thành hoạt động thường xuyên."]},{"label":"Nhận định quản trị","paras":["Doanh nghiệp có dấu hiệu đang sử dụng nguồn nhân lực chủ yếu như lực lượng thực thi công việc, thay vì xây dựng đội ngũ thành một nguồn năng lực tổ chức có thể phát triển và duy trì lâu dài.","Kết quả công việc có thể phụ thuộc đáng kể vào một số cá nhân có kinh nghiệm, sự chỉ đạo trực tiếp của cấp trên hoặc khả năng xử lý tình huống của Founder."]},{"label":"Rủi ro tăng trưởng","paras":["Khi quy mô mở rộng, doanh nghiệp có nguy cơ thiếu nhân sự đủ năng lực đảm nhận trách nhiệm mới, thiếu đội ngũ kế nhiệm và gặp khó khăn trong việc duy trì chất lượng thực thi.","Việc phụ thuộc vào một số cá nhân chủ chốt cũng làm tăng nguy cơ gián đoạn khi có biến động nhân sự."]},{"label":"Định hướng","paras":["Ưu tiên đánh giá lại cơ cấu vai trò, năng lực quản lý và những vị trí trọng yếu. Xây dựng nền tảng phát triển năng lực theo yêu cầu công việc, đồng thời kiểm tra các rào cản từ hệ thống phân quyền và quản trị."]},{"label":"Thông điệp dành cho CEO","paras":["Doanh nghiệp không thể mở rộng bền vững nếu năng lực của đội ngũ không trưởng thành cùng với quy mô kinh doanh."]}],"action":{"title":"Làm rõ trách nhiệm cho một vị trí trọng yếu","text":"Chọn một vị trí quản lý hoặc chuyên môn quan trọng, xác định 3–5 kết quả phải chịu trách nhiệm, quyền hạn và năng lực tối thiểu cần có."}},{"min":19,"max":26,"label":"Năng lực thấp","sub":"Đội ngũ có năng lực thực thi cơ bản nhưng chưa hình thành năng lực tổ chức ổn định","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp đã có một số nhân sự và nhà quản lý đáp ứng tốt yêu cầu công việc. Một số vị trí được phân định trách nhiệm tương đối rõ và đã xuất hiện các hoạt động đào tạo, hướng dẫn hoặc chuyển giao kinh nghiệm.","Tuy nhiên, năng lực giữa các cá nhân và bộ phận còn thiếu đồng đều. Hoạt động phát triển nhân sự có thể phụ thuộc vào kinh nghiệm của từng quản lý, chưa dựa trên một hệ thống năng lực thống nhất.","Đội ngũ có khả năng hoàn thành những công việc quen thuộc nhưng thường gặp khó khăn khi xử lý tình huống mới, phối hợp phức tạp hoặc phải chủ động đưa ra quyết định."]},{"label":"Nhận định quản trị","paras":["Doanh nghiệp đã hình thành năng lực thực thi nhất định nhưng chưa chuyển được năng lực của những cá nhân giỏi thành năng lực chung của tổ chức.","Khả năng tạo kết quả vẫn phụ thuộc đáng kể vào chất lượng của từng người và sự giám sát của cấp quản lý."]},{"label":"Rủi ro tăng trưởng","paras":["Khi khối lượng công việc tăng, doanh nghiệp có thể phải bổ sung nhân sự nhanh nhưng không bảo đảm năng lực tương ứng. Những vị trí quản lý yếu có nguy cơ trở thành điểm nghẽn, khiến cấp lãnh đạo cao hơn phải thường xuyên can thiệp."]},{"label":"Định hướng","paras":["Ưu tiên chuẩn hóa yêu cầu năng lực theo vai trò, nâng cao năng lực quản lý trực tiếp và thiết lập cơ chế phát triển nhân sự dựa trên khoảng cách năng lực thực tế.","Chú trọng chuyển giao kiến thức từ nhân sự giỏi sang đội ngũ, thay vì chỉ tổ chức thêm các khóa đào tạo."]}],"action":{"title":"Phát triển một năng lực quản lý thiết yếu","text":"Chọn một quản lý và một năng lực còn yếu (lập kế hoạch, giao việc hoặc giải quyết vấn đề); thực hiện chương trình thực hành và phản hồi hằng tuần trong 90 ngày."}},{"min":27,"max":34,"label":"Năng lực trung bình","sub":"Đội ngũ đang chuyển từ thực thi theo hướng dẫn sang chủ động làm chủ công việc","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp đã có những nền tảng nhất định về phân công trách nhiệm, tuyển dụng, đào tạo và quản lý hiệu suất. Một bộ phận nhân sự và quản lý có khả năng chủ động lập kế hoạch, xử lý vấn đề và chịu trách nhiệm về kết quả.","Tuy nhiên, mức độ trưởng thành chưa đồng đều giữa các bộ phận. Một số quản lý đã biết coaching và sử dụng dữ liệu để điều hành, trong khi những người khác vẫn chủ yếu giao việc, kiểm tra và giải quyết vấn đề thay nhân viên.","Hoạt động học hỏi, chia sẻ tri thức và phát triển nhân sự kế nhiệm đã xuất hiện nhưng chưa được thực hiện nhất quán."]},{"label":"Nhận định quản trị","paras":["Doanh nghiệp đang ở giai đoạn chuyển tiếp từ mô hình dựa vào năng lực cá nhân sang mô hình xây dựng năng lực tổ chức.","Đội ngũ đã có khả năng đảm nhận một phần trách nhiệm độc lập, nhưng năng lực quản lý, khả năng tự giải quyết vấn đề và cơ chế học hỏi chưa đủ ổn định để bảo đảm kết quả đồng đều trên toàn doanh nghiệp."]},{"label":"Rủi ro tăng trưởng","paras":["Nếu mở rộng nhanh, khoảng cách năng lực giữa các bộ phận có thể gia tăng. Những nhà quản lý chưa trưởng thành có nguy cơ trở thành nút thắt trong triển khai chiến lược và phát triển nhân sự.","Doanh nghiệp cũng có thể gặp tình trạng đã phân quyền nhưng cấp dưới chưa đủ năng lực hoặc chưa có điều kiện để sử dụng quyền được giao."]},{"label":"Định hướng","paras":["Cần xác định những năng lực đang thiếu ở các vai trò trọng yếu, đặc biệt là đội ngũ quản lý trung gian.","Ưu tiên hoàn thiện cơ chế phát triển năng lực, coaching, quản trị hiệu suất, chuyển giao tri thức và hình thành đội ngũ kế nhiệm."]},{"label":"Thông điệp dành cho CEO","paras":["Doanh nghiệp đã có những con người đủ năng lực để tạo ra kết quả. Thách thức tiếp theo là biến năng lực ấy thành khả năng chung của tổ chức."]}],"action":{"title":"Thiết lập nhịp coaching cho quản lý","text":"Chọn một nhóm quản lý, yêu cầu mỗi người thực hiện coaching định kỳ với nhân viên về một vấn đề công việc thực tế, theo dõi mức độ nhân viên tự giải quyết vấn đề."}},{"min":35,"max":42,"label":"Năng lực cao","sub":"Đội ngũ đã hình thành năng lực quản lý, thực thi và phát triển tương đối độc lập","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp có dấu hiệu đã xây dựng được nền tảng quản trị nhân sự dựa trên năng lực. Các vai trò quan trọng được xác định rõ; hoạt động tuyển dụng, bổ nhiệm và phát triển nhân sự tương đối phù hợp với yêu cầu công việc.","Đội ngũ quản lý có khả năng chuyển mục tiêu thành kế hoạch, sử dụng dữ liệu để điều hành, hướng dẫn nhân viên giải quyết vấn đề và chịu trách nhiệm về kết quả.","Những kinh nghiệm quan trọng được chia sẻ và chuyển giao. Doanh nghiệp đã hình thành nguồn nhân sự có khả năng tiếp quản một số vị trí trọng yếu."]},{"label":"Nhận định quản trị","paras":["Doanh nghiệp đang thể hiện sự chuyển dịch từ quản lý con người để hoàn thành công việc sang phát triển con người để tạo ra năng lực tổ chức.","Đội ngũ không chỉ thực thi những gì được giao mà bắt đầu có khả năng chủ động giải quyết vấn đề, cải tiến cách làm và thích nghi với những thay đổi trong phạm vi trách nhiệm."]},{"label":"Rủi ro tăng trưởng","paras":["Rủi ro đáng lưu ý là khả năng duy trì chất lượng năng lực khi doanh nghiệp mở rộng nhanh. Năng lực đang có có thể chưa được chuẩn hóa đủ để chuyển giao sang bộ phận, thị trường hoặc đơn vị kinh doanh mới.","Ngoài ra, năng lực cao ở một số bộ phận chưa bảo đảm toàn doanh nghiệp có khả năng nhân rộng đồng đều."]},{"label":"Định hướng","paras":["Tập trung phát triển đội ngũ lãnh đạo kế cận, chuẩn hóa những phương pháp tạo kết quả tốt, tăng cường học hỏi liên phòng ban và xây dựng khả năng tái tạo năng lực ở quy mô lớn hơn."]}],"action":{"title":"Phát triển người kế nhiệm cho một vai trò trọng yếu","text":"Chọn một vị trí quan trọng, xác định một nhân sự tiềm năng và giao thực hiện một phần trách nhiệm của vị trí đó dưới sự giám sát."}},{"min":43,"max":50,"label":"Năng lực rất cao","sub":"Năng lực của đội ngũ có dấu hiệu trở thành tài sản của tổ chức","sections":[{"label":"Hiện trạng doanh nghiệp","paras":["Doanh nghiệp tự đánh giá rằng các cơ chế hình thành, phát triển và duy trì năng lực đội ngũ được thực hiện thường xuyên và nhất quán.","Các vai trò được thiết kế rõ ràng, nhân sự được tuyển chọn và bổ nhiệm dựa trên năng lực phù hợp. Nhân viên mới có lộ trình phát triển; các vị trí quan trọng có nguồn kế nhiệm.","Đội ngũ quản lý có khả năng chủ động lập kế hoạch, phát triển con người, sử dụng dữ liệu để điều hành và giải quyết vấn đề. Tri thức được chia sẻ, kinh nghiệm được chuyển thành bài học chung và tổ chức có khả năng thích nghi với thay đổi mà không phải chờ Founder chỉ đạo từng bước."]},{"label":"Nhận định quản trị","paras":["Doanh nghiệp có dấu hiệu đã chuyển từ sở hữu những cá nhân có năng lực sang sở hữu một hệ thống phát triển và huy động năng lực tổ chức.","Năng lực tạo ra kết quả không chỉ nằm ở một số người giỏi mà được duy trì thông qua đội ngũ quản lý, cơ chế phát triển nhân sự, tri thức chung và khả năng học hỏi của tổ chức."]},{"label":"Rủi ro tăng trưởng","paras":["Rủi ro chính không còn chỉ là thiếu nhân sự đủ năng lực, mà là khả năng những năng lực hiện tại trở nên không phù hợp khi chiến lược, công nghệ, thị trường hoặc mô hình kinh doanh thay đổi.","Một đội ngũ rất giỏi trong mô hình hiện tại chưa chắc đã đủ năng lực cho mô hình tương lai."]},{"label":"Định hướng","paras":["Tiếp tục phát triển năng lực lãnh đạo chiến lược, năng lực đổi mới, khả năng tái cấu trúc đội ngũ và hệ thống học hỏi liên tục.","Cần xác minh mức độ trưởng thành này bằng kết quả thực tế, khả năng kế nhiệm và khả năng thích nghi trước những thay đổi lớn."]},{"label":"Thông điệp dành cho CEO","paras":["Một doanh nghiệp trưởng thành không chỉ có những người giỏi. Doanh nghiệp ấy có khả năng liên tục tạo ra, phát triển và kế thừa những năng lực cần thiết cho tương lai."]}],"action":{"title":"Nhân rộng một năng lực đã được chứng minh","text":"Chọn một phương pháp làm việc hiệu quả của một nhóm, chuẩn hóa thành tài liệu và hướng dẫn một nhóm khác áp dụng, đánh giá kết quả sau 90 ngày."}}],"groups":[{"q":[1,2,3],"name":"Nền tảng năng lực tổ chức","desc":"Vai trò, tuyển dụng, phát triển năng lực."},{"q":[4],"name":"Nguồn kế nhiệm cho các vị trí"},{"q":[5,6,7],"name":"Năng lực quản lý","desc":"Lập kế hoạch, coaching và điều hành dựa trên dữ liệu."},{"q":[8,9],"name":"Năng lực học hỏi của tổ chức","desc":"Chuyển giao tri thức và học hỏi từ dữ liệu thực tế."},{"q":[10],"name":"Năng lực thích nghi và tự chủ","desc":"Khả năng chủ động ứng phó thay đổi mà không chờ Founder/CEO."}],"ends":["Năng lực thấp","Năng lực cao"]}},"actionsIntro":{"title":"3 hành động khởi đầu hành trình tái tạo doanh nghiệp","lead":"Anh/Chị không cần thay đổi toàn bộ doanh nghiệp trong 90 ngày. Hãy bắt đầu bằng một thay đổi đủ nhỏ để thực hiện, đủ rõ để đo lường và đủ quan trọng để mở ra một cách vận hành tốt hơn."},"rhythm":[{"from":1,"to":15,"title":"Xác định hiện trạng","text":"Chọn một phạm vi cụ thể, ghi nhận cách làm hiện tại và một hoặc hai chỉ số ban đầu."},{"from":16,"to":30,"title":"Thiết lập cách làm mới","text":"Làm rõ trách nhiệm, quy tắc thực hiện và tiêu chí đánh giá."},{"from":31,"to":75,"title":"Thử nghiệm và điều chỉnh","text":"Áp dụng cách làm mới trong thực tế, theo dõi hằng tuần và xử lý các vướng mắc."},{"from":76,"to":90,"title":"Đánh giá và quyết định","text":"So sánh kết quả trước và sau, xác định điều gì hiệu quả, điều gì cần thay đổi và có nên mở rộng hay không."}],"cta":{"title":"Đọc kết quả cùng chuyên gia Business Renew","paras":["3 kết quả chẩn đoán nhanh giúp Founder/CEO nhìn thấy trạng thái quản trị hiện tại và nhận diện vấn đề.","Đăng ký lịch chẩn đoán chuyên sâu 1:1 cùng chuyên gia Business Renew để được phân tích chỉ số BRI tổng hợp phản ánh chính xác cấp độ trưởng thành trong quản trị và vận hành của doanh nghiệp; xây dựng lộ trình tái tạo phù hợp."],"button":"Đăng ký chẩn đoán chuyên sâu 1:1"}};
+
+const SCALE = [
+  { v: 1, short: "Hoàn toàn không đúng", lead: "Hoàn toàn không đúng với doanh nghiệp của tôi.", text: "Chúng tôi hoạt động gần như trái ngược với đặc điểm này." },
+  { v: 2, short: "Ít đúng", lead: "Ít đúng với doanh nghiệp của tôi.", text: "Có ít bằng chứng cho thấy chúng tôi thể hiện đặc điểm này." },
+  { v: 3, short: "Đúng một phần", lead: "Đúng một phần với doanh nghiệp của tôi.", text: "Chúng tôi có chút bằng chứng cho đặc điểm này nhưng kết quả không đều." },
+  { v: 4, short: "Khá đúng", lead: "Khá đúng với doanh nghiệp của tôi.", text: "Khá dễ dàng nhận ra đặc điểm này thường được thể hiện trong doanh nghiệp của chúng tôi." },
+  { v: 5, short: "Hoàn toàn đúng", lead: "Hoàn toàn đúng với doanh nghiệp của tôi.", text: "Đặc điểm này được thể hiện hàng ngày trong doanh nghiệp của chúng tôi." }
+];
+
+const LEVELS = [
+  { n: 1, en: "Founder-driven", vi: "Vận hành dựa vào Founder", desc: "Năng lực tạo giá trị tập trung ở Founder hoặc một số nhân vật chủ chốt. Doanh nghiệp tạo ra kết quả chủ yếu nhờ năng lực, kinh nghiệm, quan hệ và quyết định của người sáng lập." },
+  { n: 2, en: "System-driven", vi: "Bắt đầu vận hành bằng hệ thống", desc: "Năng lực tạo giá trị bắt đầu được chuyển vào hệ thống. Kinh nghiệm thành cách làm, quyết định thành nguyên tắc, công việc thành quy trình. Vai trò được xác lập và thông tin bắt đầu được quản trị." },
+  { n: 3, en: "Capability-driven", vi: "Đội ngũ tự tạo kết quả", desc: "Tổ chức và đội ngũ có khả năng tự tạo ra kết quả. Doanh nghiệp bắt đầu làm chủ năng lực tổ chức." },
+  { n: 4, en: "Scale-capable", vi: "Mở rộng có kiểm soát", desc: "Giá trị có thể được tái tạo ở quy mô lớn hơn. Năng lực có thể được chuyển giao và mở rộng có kiểm soát." },
+  { n: 5, en: "Business as an Asset", vi: "Doanh nghiệp là tài sản", desc: "Năng lực tạo giá trị đã được thể chế hóa vào chiến lược, hệ thống, con người, văn hóa và tri thức. Vai trò của Founder có thể thay đổi nhưng năng lực tổ chức vẫn tồn tại." }
+];
+
+// direction "risk": điểm cao = đáng lo. "capability": điểm cao = tốt.
+const SECTIONS = [
+  {
+    code: "FDI", en: "Founder Dependency Index", vi: "Chỉ số phụ thuộc Founder/CEO",
+    part: "Vai trò của Founder", direction: "risk",
+    about: "Mức độ doanh nghiệp vận hành phụ thuộc vào Nhà sáng lập/CEO.",
+    items: [
+      "Những ưu tiên quan trọng của doanh nghiệp thường nằm trong đầu Founder nhiều hơn là được chuyển thành mục tiêu rõ ràng cho đội ngũ.",
+      "Khi xuất hiện một cơ hội kinh doanh mới, việc đánh giá có nên theo đuổi hay không chủ yếu dựa vào kinh nghiệm và trực giác của Founder.",
+      "Đội ngũ quản lý chưa có một bộ nguyên tắc đủ rõ để tự đưa ra những quyết định quan trọng phù hợp với định hướng doanh nghiệp.",
+      "Founder thường xuyên phải tham gia xử lý những vấn đề vận hành hằng ngày.",
+      "Founder thường được đưa vào email, nhóm chat hoặc cuộc họp để bảo đảm công việc được thúc đẩy.",
+      "Một số khách hàng hoặc đối tác quan trọng vẫn muốn làm việc trực tiếp với Founder thay vì đội ngũ.",
+      "Một số vị trí quản lý có chức danh và trách nhiệm nhưng quyền ra quyết định thực tế vẫn tập trung ở Founder.",
+      "Founder có những công việc muốn giao nhưng chưa thực sự tin rằng đội ngũ có thể làm tốt.",
+      "Một số quản lý tập trung báo cáo vấn đề lên trên nhiều hơn là đưa ra phương án giải quyết.",
+      "Thành công của nhiều dự án quan trọng phụ thuộc đáng kể vào mức độ Founder trực tiếp tham gia."
+    ]
+  },
+  {
+    code: "OCI", en: "Operating Chaos Index", vi: "Chỉ số rối loạn vận hành",
+    part: "Hệ điều hành doanh nghiệp", direction: "risk",
+    about: "Mức độ ổn định và trưởng thành của hệ điều hành doanh nghiệp.",
+    items: [
+      "Các ưu tiên chiến lược của doanh nghiệp thay đổi thiếu cơ chế truyền đạt và triển khai khiến đội ngũ khó biết điều gì thực sự quan trọng.",
+      "Một số KPI phòng ban có thể đạt tốt nhưng kết quả chung của doanh nghiệp lại không cải thiện tương ứng.",
+      "Các cuộc họp quản trị dành nhiều thời gian để cập nhật tình hình hơn là ra quyết định và giải quyết vấn đề.",
+      "Báo cáo quản trị chưa giúp lãnh đạo nhanh chóng nhận biết những vấn đề cần hành động.",
+      "Nhiều công việc quan trọng được thực hiện dựa trên kinh nghiệm cá nhân hơn là một cách làm đã được thống nhất.",
+      "Khi nhân sự giàu kinh nghiệm nghỉ việc, một phần kiến thức quan trọng có nguy cơ mất theo họ.",
+      "Khi xảy ra lỗi, các phòng ban đôi khi tập trung xác định “ai chịu trách nhiệm” hơn là tìm nguyên nhân trong toàn bộ dòng chảy.",
+      "Doanh nghiệp có những quy trình hoặc SOP đã ban hành nhưng thực tế nhân viên không thực hiện nhất quán.",
+      "Một số vai trò hoặc chức năng giữa các phòng ban đang chồng chéo.",
+      "Các cấp quản lý dành nhiều thời gian giải quyết việc phát sinh hơn là quản trị hiệu suất và cải tiến."
+    ]
+  },
+  {
+    code: "TCI", en: "Team Capability Index", vi: "Chỉ số năng lực đội ngũ",
+    part: "Năng lực đội ngũ", direction: "capability",
+    about: "Năng lực của đội ngũ trong việc tự tạo ra kết quả.",
+    items: [
+      "Trách nhiệm và quyền hạn của các vị trí chủ chốt được xác định đủ rõ để hạn chế chồng chéo hoặc bỏ sót công việc.",
+      "Việc tuyển dụng và bổ nhiệm quản lý dựa đáng kể trên năng lực cần thiết của vai trò, không chỉ dựa vào thâm niên hoặc sự tin cậy.",
+      "Nhân sự mới có một lộ trình đủ rõ để học và đạt năng lực cần thiết cho vị trí.",
+      "Doanh nghiệp có nguồn nhân sự kế cận cho phần lớn các vai trò quản lý hoặc chuyên môn trọng yếu.",
+      "Quản lý có khả năng chuyển mục tiêu của doanh nghiệp thành kế hoạch và ưu tiên rõ ràng cho đội ngũ.",
+      "Khi nhân viên gặp vấn đề, quản lý biết coaching để họ phát triển khả năng tự giải quyết thay vì luôn đưa ra đáp án.",
+      "Quản lý sử dụng dữ liệu và chỉ số để điều hành thay vì chủ yếu dựa vào cảm nhận.",
+      "Những bài học quan trọng từ sự cố hoặc dự án được ghi nhận và chia sẻ cho những người liên quan.",
+      "Doanh nghiệp sử dụng dữ liệu về khách hàng, vận hành và hiệu suất để điều chỉnh cách làm.",
+      "Đội ngũ có khả năng thích nghi với những thay đổi quan trọng mà không phải chờ Founder chỉ dẫn từng bước."
+    ]
+  }
+];
+
+// Bộ trả lời cho "Xem kết quả mẫu" (FDI 41, OCI 31, TCI 27).
+const SAMPLE = {
+  answers: { FDI: [4,4,4,5,4,4,4,4,4,4], OCI: [3,3,3,3,3,5,3,3,2,3], TCI: [3,3,3,1,3,3,3,3,2,3] },
+  lead: { name: "Nguyễn Minh An", title: "CEO", company: "Công ty mẫu", phone: "0903 123 456" }
+};
+
+/* =========================================================
+   CHẤM ĐIỂM — hàm thuần, không phụ thuộc giao diện
+   ========================================================= */
+function rankOf(score) {            // score: tổng 10–50 (hoặc trung bình × 10)
+  const c = CONFIG.rankCuts;
+  for (let i = 0; i < c.length; i++) if (score <= c[i]) return i + 1;
+  return 5;
+}
+function toneOf(sec, rank) {        // 1 = tốt nhất … 5 = đáng lo nhất, dùng để chọn màu
+  return sec.direction === "risk" ? rank : 6 - rank;
+}
+function computeResult(answers) {
+  const indices = SECTIONS.map(sec => {
+    const arr = answers[sec.code];
+    const C = CONTENT.indices[sec.code];
+    const raw = arr.reduce((a, b) => a + b, 0);
+    const rank = rankOf(raw);
+    const groups = C.groups.map(g => {
+      const avg = g.q.reduce((a, n) => a + arr[n - 1], 0) / g.q.length;
+      return Object.assign({}, g, { avg, tone: toneOf(sec, rankOf(avg * 10)) });
+    });
+    return { code: sec.code, raw, avg: raw / 10, rank, tone: toneOf(sec, rank), info: C.ranks[rank - 1], groups };
+  });
+  const hotspots = [];
+  SECTIONS.forEach((sec, si) => {
+    answers[sec.code].forEach((a, k) => {
+      const p = sec.direction === "risk" ? 6 - a : a;
+      if (p <= 2) hotspots.push({ code: sec.code, n: k + 1, a, p, order: si * 10 + k });
+    });
+  });
+  hotspots.sort((x, y) => x.p - y.p || x.order - y.order);
+  return { indices, hotspots: hotspots.slice(0, CONFIG.maxHotspots) };
+}
+
+/* =========================================================
+   TRẠNG THÁI & LƯU TẠM TRÊN TRÌNH DUYỆT
+   ========================================================= */
+const STEPS = ["intro", "profile", "FDI", "OCI", "TCI", "result"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const dec = n => n.toFixed(1).replace(".", ",");
+
+function uid() {
+  try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+  return "bri-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+}
+function emptyAnswers() { return { FDI: Array(10).fill(0), OCI: Array(10).fill(0), TCI: Array(10).fill(0) }; }
+function readUtm() {
+  const out = {};
+  try {
+    const q = new URLSearchParams(location.search);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ref"].forEach(k => { if (q.get(k)) out[k] = q.get(k); });
+  } catch (e) {}
+  return out;
+}
+function freshState() {
+  return { id: uid(), step: "intro", lead: {}, answers: emptyAnswers(), startedAt: null, completedAt: null, bookedAt: null, utm: readUtm(), sent: {} };
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(CONFIG.storageKey);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (!s || !s.answers || !STEPS.includes(s.step)) return null;
+    return s;
+  } catch (e) { return null; }
+}
+function save() { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(state)); } catch (e) {} }
+function clearSaved() { try { localStorage.removeItem(CONFIG.storageKey); } catch (e) {} }
+
+let state = load() || freshState();
+let demoMode = false;
+const isPreview = !CONFIG.endpoint;
+
+function answeredCount(answers) { return SECTIONS.reduce((n, s) => n + answers[s.code].filter(v => v > 0).length, 0); }
+
+/* =========================================================
+   GỬI DỮ LIỆU VỀ GOOGLE SHEET
+   status: "started" (xong form) · "completed" (xong câu 30) · "booking" (bấm đăng ký 1:1)
+   ========================================================= */
+function buildPayload(status) {
+  const p = {
+    id: state.id, status, version: CONFIG.version,
+    startedAt: state.startedAt, completedAt: state.completedAt, bookedAt: state.bookedAt,
+    lead: Object.assign({}, state.lead),
+    utm: state.utm || {},
+    page: location.origin + location.pathname,
+    userAgent: navigator.userAgent
+  };
+  if (status !== "started") {
+    const r = computeResult(state.answers);
+    p.answers = state.answers;
+    p.result = {
+      indices: r.indices.map(i => ({ code: i.code, raw: i.raw, avg: i.avg, rank: i.rank, label: i.info.label })),
+      hotspots: r.hotspots.map(h => h.code + " " + h.n).join(", ")
+    };
+  }
+  return p;
+}
+function send(status) {
+  if (demoMode) return;
+  const payload = buildPayload(status);
+  if (isPreview) { console.info("[BRI] Xem thử, không gửi:", payload); return; }
+  try {
+    fetch(CONFIG.endpoint, {
+      method: "POST", mode: "no-cors", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).catch(err => console.warn("[BRI] Gửi dữ liệu lỗi:", err));
+    state.sent[status] = new Date().toISOString();
+    save();
+  } catch (e) { console.warn("[BRI] Gửi dữ liệu lỗi:", e); }
+}
+
+/* =========================================================
+   GIAO DIỆN
+   ========================================================= */
+function stairsHTML() {
+  const heights = [26, 42, 58, 76, 96];
+  const bars = LEVELS.map((L, i) => `<div class="stair-bar" style="height:${heights[i]}%"><span class="num">${L.n}</span></div>`).join("");
+  const names = LEVELS.map(L => `<div class="stair-name">${esc(L.en)}</div>`).join("");
+  return `<div class="stairs-wrap" role="img" aria-label="Thang 5 cấp độ trưởng thành, từ Founder-driven đến Business as an Asset"><div class="stairs-bars">${bars}</div><div class="stairs-names">${names}</div></div>`;
+}
+
+function renderIntro() {
+  $("intro-stairs").innerHTML = stairsHTML();
+  $("intro-levels").innerHTML = LEVELS.map(L =>
+    `<li><span class="lv-n num">${L.n}</span><div><div class="lv-title">${esc(L.en)}<small>${esc(L.vi)}</small></div><p class="lv-desc">${esc(L.desc)}</p></div></li>`
+  ).join("");
+  $("intro-indices").innerHTML = SECTIONS.map(sec =>
+    `<div class="index-row"><span class="index-code">${sec.code}</span><div><div><strong>${esc(sec.vi)}</strong> <span class="en">· ${esc(sec.en)}</span></div><p>${esc(sec.about)}</p></div></div>`
+  ).join("");
+}
+
+function renderLegend() {
+  $("legend").innerHTML = SCALE.map(s => `<li><b>${s.v}</b><span><strong>${esc(s.lead)}</strong> ${esc(s.text)}</span></li>`).join("");
+}
+
+function renderQuestions(code) {
+  const si = SECTIONS.findIndex(s => s.code === code);
+  const sec = SECTIONS[si];
+  $("q-eyebrow").textContent = `Phần ${si + 1}/3`;
+  $("q-title").textContent = sec.part;
+  const arr = state.answers[code];
+  $("q-list").innerHTML = sec.items.map((text, k) => {
+    const name = `${code}-${k + 1}`;
+    const v = arr[k];
+    const opts = SCALE.map(s =>
+      `<label class="opt"><input type="radio" name="${name}" id="${name}-${s.v}" value="${s.v}" ${v === s.v ? "checked" : ""} aria-label="${s.v}: ${esc(s.short)}"><span>${s.v}</span></label>`
+    ).join("");
+    const chosen = v ? `${v} · ${SCALE[v - 1].short}` : "";
+    return `<fieldset class="q ${v ? "is-answered" : ""}" id="q-${name}" data-code="${code}" data-k="${k}">
+      <legend><span class="qn">${String(k + 1).padStart(2, "0")}</span><span>${esc(text)}</span></legend>
+      <div class="scale">${opts}</div>
+      <div class="q-foot"><span class="end">1 · Hoàn toàn không đúng</span><span class="chosen" id="c-${name}">${esc(chosen)}</span><span class="end">5 · Hoàn toàn đúng</span></div>
+    </fieldset>`;
+  }).join("");
+  $("btn-q-next").textContent = si === 2 ? "Xem kết quả" : "Tiếp tục";
+  updateQHint(code);
+}
+
+function updateQHint(code) {
+  const done = state.answers[code].filter(v => v > 0).length;
+  const h = $("q-hint");
+  h.classList.remove("warn");
+  h.textContent = `${done}/10 câu hỏi`;
+}
+
+function updateProgress() {
+  const p = $("progress");
+  const show = !demoMode && (!$("screen-profile").hidden || !$("screen-q").hidden);
+  p.hidden = !show;
+  if (!show) return;
+  const n = answeredCount(state.answers);
+  $("progress-text").textContent = `${n}/30`;
+  $("progress-fill").style.width = (n / 30 * 100) + "%";
+}
+
+const PROFILE_FIELDS = ["name", "title", "company", "industry", "phone", "email", "size", "years", "website"];
+function fillProfile() {
+  const L = state.lead || {};
+  PROFILE_FIELDS.forEach(k => { const el = $("f-" + k); if (el) el.value = L[k] || ""; });
+  $("f-consent").checked = !!L.consent;
+}
+
+function validateProfile() {
+  const v = k => $("f-" + k).value.trim();
+  const errs = {};
+  if (!v("name")) errs.name = "Anh/Chị vui lòng nhập họ tên.";
+  if (!v("title")) errs.title = "Anh/Chị vui lòng nhập chức danh.";
+  if (!v("company")) errs.company = "Anh/Chị vui lòng nhập tên công ty.";
+  if (!v("industry")) errs.industry = "Anh/Chị vui lòng nhập ngành nghề.";
+  const phone = v("phone").replace(/[\s.\-()]/g, "");
+  if (!phone) errs.phone = "Anh/Chị vui lòng nhập số điện thoại.";
+  else if (!/^(\+?84|0)\d{9,10}$/.test(phone)) errs.phone = "Số điện thoại chưa đúng. VD: 0903 123 456 hoặc +84 903 123 456.";
+  const email = v("email");
+  if (!email) errs.email = "Anh/Chị vui lòng nhập email.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errs.email = "Email chưa đúng định dạng. VD: ten@congty.vn";
+  if (!v("size")) errs.size = "Anh/Chị vui lòng chọn số nhân sự.";
+  if (!v("years")) errs.years = "Anh/Chị vui lòng chọn số năm hoạt động.";
+  if (!v("website")) errs.website = "Anh/Chị vui lòng nhập website. Chưa có thì ghi “Chưa có”.";
+  document.querySelectorAll("#profile-form .field").forEach(f => {
+    const k = f.dataset.field;
+    f.classList.toggle("invalid", !!errs[k]);
+    f.querySelector(".err").textContent = errs[k] || "";
+  });
+  const consentOk = $("f-consent").checked;
+  $("consent-row").classList.toggle("invalid", !consentOk);
+  const firstBad = PROFILE_FIELDS.find(k => errs[k]);
+  if (firstBad) { $("f-" + firstBad).focus(); return null; }
+  if (!consentOk) { $("f-consent").focus(); return null; }
+  const lead = { consent: true };
+  PROFILE_FIELDS.forEach(k => { lead[k] = v(k); });
+  lead.phone = phone;
+  return lead;
+}
+
+function fmtDate(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  const p = n => String(n).padStart(2, "0");
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`;
+}
+
+function gaugeHTML(sec, idx) {
+  const C = CONTENT.indices[sec.code];
+  const pos = s => Math.max(0, Math.min(100, (s - 10) / 40 * 100));
+  const segs = C.ranks.map((r, i) => {
+    const a = pos(r.min - 0.5), b = pos(r.max + 0.5);
+    const tone = toneOf(sec, i + 1);
+    return `<span class="g-seg ${idx.rank === i + 1 ? "on" : ""}" style="left:calc(${a}% + 2px);width:calc(${b - a}% - 4px);background:var(--s${tone})"></span>`;
+  }).join("");
+  return `<div class="gauge" role="img" aria-label="${esc(sec.code)} ${idx.raw} trên 50 điểm, mức ${esc(idx.info.label)}">
+    <div class="g-track">${segs}<span class="g-marker" style="left:${pos(idx.raw)}%"></span></div>
+    <div class="g-ends"><span>10 — ${esc(C.ends[0])}</span><span>50 — ${esc(C.ends[1])}</span></div>
+  </div>`;
+}
+
+function indexHTML(sec, idx) {
+  const C = CONTENT.indices[sec.code];
+  const R = idx.info;
+  const groups = idx.groups.map(g => `
+    <div class="grp">
+      <div class="grp-text"><strong>${esc(g.name)}</strong>${g.desc ? `<span>${esc(g.desc)}</span>` : ""}<small>Câu ${g.q.join(", ")}</small></div>
+      <div class="grp-score"><span class="grp-bar"><i style="width:${g.avg / 5 * 100}%;background:var(--s${g.tone})"></i></span><b>${dec(g.avg)}</b></div>
+    </div>`).join("");
+  const rows = R.sections.map(s => {
+    const isMsg = /^Thông điệp/.test(s.label);
+    return `<div class="an-row ${isMsg ? "msg" : ""}"><h4>${esc(s.label)}</h4><div class="txt">${s.paras.map(p => `<p>${rich(p)}</p>`).join("")}</div></div>`;
+  }).join("");
+  return `<article class="idx" id="r-${sec.code}">
+    <div class="idx-head">
+      <div><span class="label">${sec.code} · ${esc(sec.en)}</span><h2>${esc(sec.vi)}</h2></div>
+      <div class="idx-score"><b>${idx.raw}<span>/50</span></b><small>Trung bình ${dec(idx.avg)}/5 mỗi câu</small></div>
+    </div>
+    ${gaugeHTML(sec, idx)}
+    <div class="rank">
+      <span class="pill" style="--c:var(--s${idx.tone})">${R.min}–${R.max} điểm · ${esc(R.label)}</span>
+      <h3>${esc(R.sub)}</h3>
+    </div>
+    <div class="groups"><span class="label groups-title">Điểm trung bình theo nhóm câu hỏi (thang 1–5)</span>${groups}</div>
+    <div class="analysis">${rows}</div>
+    ${C.note ? `<p class="idx-note">${esc(C.note)}</p>` : ""}
+  </article>`;
+}
+
+function renderResult(answers, lead, dateIso) {
+  const r = computeResult(answers);
+  $("r-demo").hidden = !demoMode;
+  $("r-company").textContent = lead.company || "Doanh nghiệp của Anh/Chị";
+  const meta = [lead.name, lead.title, "Ngày " + fmtDate(dateIso)].filter(Boolean);
+  $("r-meta").innerHTML = meta.map(m => `<span>${esc(m)}</span>`).join("");
+
+  $("r-overview").innerHTML = r.indices.map((idx, i) => {
+    const sec = SECTIONS[i];
+    return `<button class="ov" type="button" data-jump="r-${sec.code}">
+      <span class="label">${sec.code}</span>
+      <span class="ov-name">${esc(sec.vi)}</span>
+      <span class="ov-score">${idx.raw}<small>/50</small></span>
+      <span class="pill" style="--c:var(--s${idx.tone})">${esc(idx.info.label)}</span>
+    </button>`;
+  }).join("");
+
+  $("r-indices").innerHTML = r.indices.map((idx, i) => indexHTML(SECTIONS[i], idx)).join("");
+
+  if (r.hotspots.length) {
+    $("r-hot").innerHTML = r.hotspots.map(h => {
+      const sec = SECTIONS.find(s => s.code === h.code);
+      return `<li><span class="ref num">${h.code} ${h.n}</span><div><div class="txt">${esc(sec.items[h.n - 1])}</div><div class="ans">Anh/Chị chấm ${h.a} · ${esc(SCALE[h.a - 1].short)}</div></div></li>`;
+    }).join("");
+    $("r-hot-section").hidden = false;
+  } else {
+    $("r-hot-section").hidden = true;
+  }
+
+  $("r-acts-title").textContent = CONTENT.actionsIntro.title;
+  $("r-acts-lead").textContent = CONTENT.actionsIntro.lead;
+  $("r-acts").innerHTML = r.indices.map((idx, i) => {
+    const sec = SECTIONS[i];
+    return `<div class="act">
+      <span class="label">${sec.code} · ${esc(sec.vi.replace("Chỉ số ", ""))}</span>
+      <span class="pill" style="--c:var(--s${idx.tone})">${esc(idx.info.label)}</span>
+      <h3>${esc(idx.info.action.title)}</h3>
+      <p>${esc(idx.info.action.text)}</p>
+    </div>`;
+  }).join("");
+
+  const RH = CONTENT.rhythm;
+  $("r-rhythm").innerHTML = `
+    <h3>Nhịp thực hiện</h3>
+    <div class="r-bar" aria-hidden="true">${RH.map(p => `<span style="flex:${p.to - p.from + 1} 1 0">${p.from}–${p.to}</span>`).join("")}</div>
+    <div class="r-scale" aria-hidden="true"><span>Ngày 1</span><span>Ngày 90</span></div>
+    <ol class="r-steps">${RH.map(p => `<li><span class="d">NGÀY ${p.from}–${p.to}</span><strong>${esc(p.title)}</strong><p>${esc(p.text)}</p></li>`).join("")}</ol>`;
+
+  renderCTA(lead);
+
+  let framed = true;
+  try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  $("btn-print").hidden = framed;
+  $("btn-restart").hidden = demoMode;
+  $("btn-demo-exit").hidden = !demoMode;
+}
+
+function renderCTA(lead) {
+  const T = CONTENT.cta;
+  const booked = !demoMode && state.bookedAt;
+  const lines = [];
+  if (CONFIG.contact.hotline) lines.push(`<span>Hotline: <strong class="num">${esc(CONFIG.contact.hotline)}</strong></span>`);
+  if (CONFIG.contact.email) lines.push(`<span>Email: <strong>${esc(CONFIG.contact.email)}</strong></span>`);
+  const action = booked ? doneHTML(lead) : (CONFIG.bookingUrl
+    ? `<a class="btn btn-primary" id="btn-book" href="${esc(CONFIG.bookingUrl)}" target="_blank" rel="noopener">${esc(T.button)}</a>`
+    : `<button class="btn btn-primary" type="button" id="btn-book">${esc(T.button)}</button>`);
+  $("r-cta").innerHTML = `
+    <span class="label">Bước tiếp theo</span>
+    <h2>${esc(T.title)}</h2>
+    <p class="first">${esc(T.paras[0])}</p>
+    <p>${esc(T.paras[1])}</p>
+    <div id="book-slot">${action}</div>
+    ${lines.length ? `<div class="contact-lines">${lines.join("")}</div>` : ""}`;
+}
+
+function doneHTML(lead) {
+  const phone = lead && lead.phone ? ` qua số ${esc(lead.phone)}` : "";
+  const note = demoMode ? " (Kết quả mẫu: không gửi đi.)" : "";
+  return `<p class="cta-done" role="status"><strong>Business Renew đã nhận đăng ký của Anh/Chị.</strong> Chuyên gia sẽ liên hệ${phone} để hẹn lịch chẩn đoán chuyên sâu.${note}</p>`;
+}
+
+/* =========================================================
+   ĐIỀU HƯỚNG
+   ========================================================= */
+function show(step) {
+  const screen = ["FDI", "OCI", "TCI"].includes(step) ? "q" : step;
+  document.querySelectorAll("[data-screen]").forEach(s => { s.hidden = s.dataset.screen !== screen; });
+  if (screen === "intro") renderIntro();
+  if (screen === "profile") fillProfile();
+  if (screen === "q") renderQuestions(step);
+  if (screen === "result" && !demoMode) renderResult(state.answers, state.lead, state.completedAt);
+  updateProgress();
+  window.scrollTo(0, 0);
+  const focusId = { profile: "profile-title", q: "q-title", result: "r-company" }[screen];
+  if (focusId) { const el = $(focusId); if (el) el.focus({ preventScroll: true }); }
+}
+function go(step) {
+  demoMode = false;
+  state.step = step;
+  save();
+  show(step);
+}
+
+function startDemo() {
+  demoMode = true;
+  document.querySelectorAll("[data-screen]").forEach(s => { s.hidden = s.dataset.screen !== "result"; });
+  renderResult(SAMPLE.answers, SAMPLE.lead, null);
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   SỰ KIỆN
+   ========================================================= */
+function bindEvents() {
+  const begin = () => {
+    // Đã có kết quả mà bấm bắt đầu: giữ thông tin liên hệ, xóa câu trả lời cũ.
+    if (state.step === "result") { const keep = state.lead; state = freshState(); state.lead = keep || {}; }
+    go("profile");
+  };
+  $("btn-start").addEventListener("click", begin);
+  $("btn-start-2").addEventListener("click", begin);
+  $("btn-demo").addEventListener("click", startDemo);
+  $("btn-demo-exit").addEventListener("click", () => { demoMode = false; show("intro"); });
+  $("brand-home").addEventListener("click", e => { e.preventDefault(); demoMode = false; show("intro"); });
+
+  $("btn-profile-back").addEventListener("click", () => go("intro"));
+  $("btn-profile-next").addEventListener("click", () => {
+    const lead = validateProfile();
+    if (!lead) return;
+    state.lead = lead;
+    if (!state.startedAt) state.startedAt = new Date().toISOString();
+    save();
+    send("started");
+    go("FDI");
+  });
+  $("profile-form").addEventListener("submit", e => { e.preventDefault(); $("btn-profile-next").click(); });
+
+  $("q-list").addEventListener("change", e => {
+    const t = e.target;
+    if (!t.matches('input[type="radio"]')) return;
+    const fs = t.closest(".q");
+    const code = fs.dataset.code, k = Number(fs.dataset.k), v = Number(t.value);
+    state.answers[code][k] = v;
+    fs.classList.add("is-answered");
+    fs.classList.remove("is-missing");
+    $("c-" + code + "-" + (k + 1)).textContent = `${v} · ${SCALE[v - 1].short}`;
+    save();
+    updateQHint(code);
+    updateProgress();
+  });
+
+  $("btn-q-back").addEventListener("click", () => go(STEPS[STEPS.indexOf(state.step) - 1]));
+  $("btn-q-next").addEventListener("click", () => {
+    const code = state.step;
+    const missing = state.answers[code].map((v, k) => (v ? -1 : k)).filter(k => k >= 0);
+    if (missing.length) {
+      missing.forEach(k => $(`q-${code}-${k + 1}`).classList.add("is-missing"));
+      const first = $(`q-${code}-${missing[0] + 1}`);
+      first.scrollIntoView({ behavior: "smooth", block: "center" });
+      const firstInput = first.querySelector("input");
+      if (firstInput) firstInput.focus({ preventScroll: true });
+      const h = $("q-hint");
+      h.textContent = `Còn ${missing.length} câu hỏi chưa chấm`;
+      h.classList.add("warn");
+      return;
+    }
+    if (code === "TCI") {
+      state.completedAt = new Date().toISOString();
+      save();
+      send("completed");
+      go("result");
+    } else {
+      go(STEPS[STEPS.indexOf(code) + 1]);
+    }
+  });
+
+  $("r-overview").addEventListener("click", e => {
+    const b = e.target.closest("[data-jump]");
+    if (b) $(b.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("r-cta").addEventListener("click", e => {
+    const b = e.target.closest("#btn-book");
+    if (!b) return;
+    const lead = demoMode ? SAMPLE.lead : state.lead;
+    if (!demoMode) {
+      state.bookedAt = new Date().toISOString();
+      save();
+      send("booking");
+    }
+    // Có bookingUrl: để liên kết mở trang đặt lịch; không có: hiện xác nhận ngay.
+    if (b.tagName === "A") { setTimeout(() => { $("book-slot").innerHTML = doneHTML(lead); }, 300); return; }
+    $("book-slot").innerHTML = doneHTML(lead);
+  });
+
+  $("btn-print").addEventListener("click", () => { try { window.print(); } catch (e) {} });
+  let armed = false;
+  $("btn-restart").addEventListener("click", () => {
+    const b = $("btn-restart");
+    if (!armed) { armed = true; b.textContent = "Bấm lần nữa để xóa kết quả và làm lại"; setTimeout(() => { armed = false; b.textContent = "Làm lại bài chẩn đoán"; }, 5000); return; }
+    armed = false;
+    b.textContent = "Làm lại bài chẩn đoán";
+    const keepLead = state.lead;
+    clearSaved();
+    state = freshState();
+    state.lead = keepLead || {};
+    go("profile");
+  });
+}
+
+/* =========================================================
+   KHỞI ĐỘNG
+   ========================================================= */
+(function init() {
+  $("brand-name").textContent = CONFIG.brand;
+  $("foot-brand").textContent = `${CONFIG.brand} · ${CONFIG.version}`;
+  $("preview-note").hidden = !isPreview;
+  renderLegend();
+  bindEvents();
+  if (location.hash === "#demo") { startDemo(); return; }
+  // Tải lại trang giữa chừng: quay về đúng bước đang làm.
+  show(state.step === "intro" ? "intro" : state.step);
+})();
+</script>
+</body>
+</html>
