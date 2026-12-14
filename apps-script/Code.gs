@@ -356,7 +356,7 @@ function notify_(d, booked) {
   const R = d.result || {};
   const booking = d.status === 'booking';
   const lines = (R.indices || []).map(function (i) { return i.code + ': ' + i.raw + '/50 · ' + (i.label || ''); });
-  const when = booked ? Utilities.formatDate(booked.start, BOOKING.TIMEZONE, "EEEE dd/MM/yyyy 'lúc' HH:mm") : '';
+  const when = booked ? viDate_(booked.start) : '';
   const body = [
     booking ? (booked ? 'Có khách đặt lịch chẩn đoán 1:1: ' + when + '.' : 'Có khách đăng ký chẩn đoán chuyên sâu 1:1, cần gọi lại hẹn lịch.') : 'Có lượt hoàn thành BRI mới.',
     booked && booked.meet ? 'Link họp: ' + booked.meet : '',
@@ -375,6 +375,13 @@ function notify_(d, booked) {
   ].join('\n');
   const subject = 'BRI · ' + (booking ? 'Đăng ký 1:1 · ' : '') + (L.company || 'Lượt mới') + ' · ' + (L.name || '');
   MailApp.sendEmail(NOTIFY_EMAIL, subject, body);
+}
+
+// "Thứ Năm 17/12/2026 lúc 09:00" (giờ Việt Nam). Utilities.formatDate chỉ ra thứ bằng tiếng Anh.
+function viDate_(d) {
+  const tz = BOOKING.TIMEZONE;
+  const wd = ['', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'][Number(Utilities.formatDate(d, tz, 'u'))];
+  return wd + ' ' + Utilities.formatDate(d, tz, "dd/MM/yyyy 'lúc' HH:mm");
 }
 
 function json_(obj) {
