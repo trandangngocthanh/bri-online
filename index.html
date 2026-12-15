@@ -351,6 +351,21 @@ strong { font-weight: 600; }
 .cta .label { color: var(--band-ink-2); }
 .cta .first { color: var(--band-ink); font-weight: 500; }
 .cta-done { background: rgba(255,255,255,.08); border: 1px solid var(--band-ink-2); border-radius: 10px; padding: 14px 16px; color: var(--band-ink) !important; }
+/* Popup đăng ký tư vấn */
+.dlg { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+.dlg::backdrop { background: rgba(10, 20, 14, .55); }
+.dlg-in { position: relative; display: grid; gap: 14px; padding: 28px 24px 24px; }
+.dlg h2 { font-size: 20px; line-height: 1.35; padding-right: 36px; }
+.dlg p { color: var(--ink-2); line-height: 1.6; }
+.dlg .dlg-who { font-size: var(--fs-small); color: var(--ink-3); }
+.dlg .dlg-who strong { color: var(--ink-2); font-weight: 600; }
+.dlg .btn-primary { background: var(--accent); color: var(--on-accent); justify-self: start; }
+.dlg-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.dlg-x:hover, .dlg-x:focus-visible { background: var(--sunk); color: var(--ink); }
+.dlg-ok { display: grid; gap: 10px; }
+.dlg-ok .tick { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+.dlg-err { color: var(--danger) !important; font-size: var(--fs-small); }
+.dlg a { color: var(--accent); font-weight: 600; }
 /* Đặt lịch 1:1 ngay trong app */
 .book { width: 100%; display: grid; gap: 14px; padding: 18px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); }
 .book-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
@@ -383,7 +398,7 @@ strong { font-weight: 600; }
 
 @media print {
   body { background: #fff; color: #111; }
-  body::before, .topbar, .preview-note, .result-actions, .site-foot, #btn-book, .book { display: none !important; }
+  body::before, .topbar, .preview-note, .result-actions, .site-foot, #btn-book, .book, .dlg { display: none !important; }
   .band, .cta { background: #fff !important; color: #111 !important; border: 1px solid #ccc; }
   .band .label, .cta p, .cta .label { color: #444 !important; }
   .overview { margin-top: 12px; }
@@ -558,6 +573,10 @@ strong { font-weight: 600; }
   </section>
 </main>
 
+<dialog class="dlg" id="consult-dlg" aria-labelledby="consult-title">
+  <div class="dlg-in" id="consult-body"></div>
+</dialog>
+
 <footer class="site-foot">
   <div class="wrap"><span id="foot-brand">Business Renew · BRI</span><span>Kết quả là tự đánh giá sơ bộ, không thay thế chẩn đoán chuyên sâu.</span></div>
 </footer>
@@ -575,8 +594,8 @@ const CONFIG = {
   //  - "slots":   khách chọn giờ ngay trong app. Giờ trống lấy từ Google Calendar của Business Renew
   //               qua Apps Script; lịch hẹn và lời mời Google Meet được tạo tự động. Khách không phải nhập lại thông tin.
   //  - "link":    mở trang đặt lịch hẹn của Google Calendar (điền bookingUrl). Khách phải nhập lại tên, email.
-  //  - "request": chỉ ghi nhận đăng ký vào Sheet, chuyên gia gọi lại theo số điện thoại đã khai.
-  bookingMode: "slots",
+  //  - "request": hiện popup "Cần được tư vấn"; bấm nút thì ghi nhận vào Sheet, Business Renew gọi lại hẹn lịch trong 48 giờ.
+  bookingMode: "request",
   bookingUrl: "",
   meetingMinutes: 60,
   // Thông tin liên hệ phụ dưới nút đăng ký. Để trống mục nào thì mục đó không hiện.
@@ -1056,7 +1075,77 @@ function renderCTA(lead) {
 function doneHTML(lead) {
   const phone = lead && lead.phone ? ` qua số ${esc(lead.phone)}` : "";
   const note = demoMode ? " (Kết quả mẫu: không gửi đi.)" : "";
-  return `<p class="cta-done" role="status"><strong>Business Renew đã nhận đăng ký của Anh/Chị.</strong> Chuyên gia sẽ liên hệ${phone} để hẹn lịch chẩn đoán chuyên sâu.${note}</p>`;
+  return `<p class="cta-done" role="status"><strong>Đã ghi nhận yêu cầu tư vấn của Anh/Chị.</strong> Business Renew sẽ liên hệ${phone} trong vòng 48 giờ để hẹn lịch.${note}</p>`;
+}
+
+/* ---------- Popup "Cần được tư vấn" (bookingMode "request") ---------- */
+function hotlineText() {
+  const C = CONFIG.contact;
+  return C.hotline ? ` hoặc gọi hotline ${esc(C.hotline)}` : "";
+}
+function quickContact() {
+  const C = CONFIG.contact, parts = [];
+  if (C.zalo) parts.push(`nhắn <a href="${esc(C.zalo)}" target="_blank" rel="noopener">Zalo</a>`);
+  if (C.hotline) parts.push(`gọi hotline <a href="tel:${C.hotline.replace(/[^\d+]/g, "")}">${esc(C.hotline)}</a>`);
+  return parts.length ? `<p>Cần trao đổi sớm hơn, Anh/Chị ${parts.join(" hoặc ")}.</p>` : "";
+}
+function openConsult() {
+  const dlg = $("consult-dlg");
+  const lead = demoMode ? SAMPLE.lead : state.lead;
+  const who = lead && (lead.name || lead.phone)
+    ? `<p class="dlg-who">Thông tin liên hệ: <strong>${esc([lead.name, lead.phone].filter(Boolean).join(" · "))}</strong></p>` : "";
+  $("consult-body").innerHTML = `
+    <button type="button" class="dlg-x" data-close aria-label="Đóng">×</button>
+    <h2 id="consult-title">Tư vấn miễn phí về kết quả BRI</h2>
+    <p>Anh/Chị quan tâm và muốn được tư vấn (miễn phí) về kết quả bài test BRI? Hãy bấm nút <strong>Cần được tư vấn</strong> bên dưới, Business Renew sẽ liên hệ hẹn lịch trong vòng 48 giờ tới.</p>
+    ${who}
+    <p class="dlg-err" id="consult-err" hidden></p>
+    <button type="button" class="btn btn-primary" id="btn-consult">Cần được tư vấn</button>`;
+  if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  const b = $("btn-consult"); if (b) b.focus();
+}
+function closeConsult() {
+  const dlg = $("consult-dlg");
+  if (dlg.open) { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); }
+  const b = $("btn-book"); if (b) b.focus();
+}
+function consultDone(lead) {
+  const phone = lead && lead.phone ? ` qua số <strong>${esc(lead.phone)}</strong>` : "";
+  const note = demoMode ? `<p class="dlg-who">Kết quả mẫu: không gửi đi.</p>` : (isPreview ? `<p class="dlg-who">Bản xem thử: không gửi đi.</p>` : "");
+  $("consult-body").innerHTML = `
+    <button type="button" class="dlg-x" data-close aria-label="Đóng">×</button>
+    <div class="dlg-ok" role="status">
+      <span class="tick" aria-hidden="true">✓</span>
+      <h2 id="consult-title">Đã ghi nhận yêu cầu tư vấn</h2>
+      <p>Cảm ơn Anh/Chị đã quan tâm. Business Renew sẽ liên hệ Anh/Chị${phone} trong vòng 48 giờ để hẹn lịch tư vấn kết quả BRI.</p>
+      ${quickContact()}
+      ${note}
+    </div>
+    <button type="button" class="btn btn-primary" data-close>Đóng</button>`;
+  const x = document.querySelector("#consult-body [data-close].btn"); if (x) x.focus();
+  $("book-slot").innerHTML = doneHTML(lead);
+}
+function submitConsult() {
+  const btn = $("btn-consult"); const err = $("consult-err");
+  const lead = demoMode ? SAMPLE.lead : state.lead;
+  btn.disabled = true; btn.textContent = "Đang gửi…"; err.hidden = true;
+  const ok = () => {
+    if (!demoMode) { state.bookedAt = new Date().toISOString(); state.sent.booking = state.bookedAt; save(); }
+    consultDone(lead);
+  };
+  if (demoMode || isPreview) { setTimeout(ok, 400); return; }
+  const at = new Date().toISOString();
+  state.bookedAt = at;
+  const payload = buildPayload("booking");
+  fetch(CONFIG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+    .then(r => r.json())
+    .then(res => { if (res && res.ok) ok(); else throw new Error((res && res.error) || "request"); })
+    .catch(() => {
+      state.bookedAt = null; save();
+      btn.disabled = false; btn.textContent = "Cần được tư vấn";
+      err.innerHTML = `Chưa gửi được yêu cầu do lỗi kết nối. Anh/Chị vui lòng bấm lại${hotlineText()}.`;
+      err.hidden = false;
+    });
 }
 
 /* ---------- Đặt lịch 1:1 ngay trong app (bookingMode "slots") ---------- */
@@ -1339,7 +1428,13 @@ function bindEvents() {
       return;
     }
     if (CONFIG.bookingMode === "slots") { openBooking(); return; }
+    if (CONFIG.bookingMode === "request") { openConsult(); return; }
     requestCallback();
+  });
+
+  $("consult-dlg").addEventListener("click", e => {
+    if (e.target === $("consult-dlg") || e.target.closest("[data-close]")) { closeConsult(); return; }
+    if (e.target.closest("#btn-consult")) submitConsult();
   });
 
   $("btn-print").addEventListener("click", () => { try { window.print(); } catch (e) {} });
